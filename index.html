@@ -1,0 +1,1563 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nahw — Master Arabic Grammar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --bg-deep: #0B0B1A;
+      --bg-section: #10102A;
+      --bg-card: rgba(255,255,255,0.04);
+      --bg-card-hover: rgba(255,255,255,0.07);
+      --glass: rgba(255,255,255,0.06);
+      --glass-border: rgba(255,255,255,0.1);
+      --gold: #C5943A;
+      --gold-light: #E8C880;
+      --teal: #2DD4BF;
+      --blue: #60A5FA;
+      --purple: #A78BFA;
+      --rose: #FB7185;
+      --green: #7DD3B0;
+      --text: #E8E8F0;
+      --text-dim: rgba(255,255,255,0.5);
+      --text-dimmer: rgba(255,255,255,0.3);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg-deep);
+      color: var(--text);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ==================== NAV ==================== */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: background 0.4s, backdrop-filter 0.4s;
+    }
+    nav.scrolled {
+      background: rgba(11, 11, 26, 0.85);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--glass-border);
+    }
+    .nav-brand {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--text);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .nav-brand .ar { font-family: 'Amiri', serif; color: var(--gold); font-size: 1.3rem; }
+    .nav-links {
+      display: flex;
+      gap: 0.5rem;
+      list-style: none;
+      align-items: center;
+    }
+    .nav-links a {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--text-dim);
+      text-decoration: none;
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      transition: color 0.2s, background 0.2s;
+    }
+    .nav-links a:hover, .nav-links a.active {
+      color: var(--text);
+      background: var(--glass);
+    }
+    .nav-cta {
+      background: var(--gold) !important;
+      color: var(--bg-deep) !important;
+      font-weight: 600 !important;
+      padding: 0.55rem 1.25rem !important;
+    }
+    .nav-cta:hover { opacity: 0.9; }
+
+    .mobile-menu-btn {
+      display: none;
+      background: none;
+      border: none;
+      color: var(--text);
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    /* ==================== HERO ==================== */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 6rem 2rem 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+    #heroCanvas {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      pointer-events: none;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .floating-letters {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      pointer-events: none;
+      z-index: 1;
+      perspective: 800px;
+    }
+    .float-letter {
+      position: absolute;
+      font-family: 'Amiri', serif;
+      color: rgba(197, 148, 58, 0.08);
+      animation: floatLetter 20s ease-in-out infinite;
+      transform-style: preserve-3d;
+    }
+    @keyframes floatLetter {
+      0%, 100% { transform: translateY(0) rotateY(0deg) rotateX(0deg); }
+      25% { transform: translateY(-30px) rotateY(45deg) rotateX(10deg); }
+      50% { transform: translateY(-15px) rotateY(90deg) rotateX(-5deg); }
+      75% { transform: translateY(-40px) rotateY(135deg) rotateX(15deg); }
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      padding: 0.4rem 1rem;
+      border-radius: 100px;
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--gold-light);
+      margin-bottom: 2rem;
+      backdrop-filter: blur(10px);
+    }
+    .badge-dot {
+      width: 6px; height: 6px;
+      background: var(--teal);
+      border-radius: 50%;
+      animation: pulse 2s ease-in-out infinite;
+    }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+
+    .hero-calligraphy {
+      font-family: 'Amiri', serif;
+      font-size: clamp(4rem, 12vw, 9rem);
+      font-weight: 700;
+      direction: rtl;
+      line-height: 1.2;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold), #D4A574);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 0.5rem;
+      opacity: 0; transform: translateY(30px);
+      animation: fadeUp 1s 0.3s ease forwards;
+    }
+    .hero-subtitle-ar {
+      font-family: 'Noto Naskh Arabic', serif;
+      font-size: clamp(1rem, 2.5vw, 1.4rem);
+      color: var(--text-dim);
+      direction: rtl;
+      margin-bottom: 2.5rem;
+      opacity: 0; transform: translateY(20px);
+      animation: fadeUp 0.8s 0.6s ease forwards;
+    }
+    .hero-headline {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.5rem, 3.5vw, 2.5rem);
+      font-weight: 500;
+      color: var(--text);
+      max-width: 650px;
+      line-height: 1.4;
+      margin-bottom: 1rem;
+      opacity: 0; transform: translateY(20px);
+      animation: fadeUp 0.8s 0.8s ease forwards;
+    }
+    .hero-body {
+      font-size: 1.05rem;
+      color: var(--text-dim);
+      max-width: 500px;
+      line-height: 1.7;
+      margin-bottom: 2.5rem;
+      opacity: 0; transform: translateY(20px);
+      animation: fadeUp 0.8s 1s ease forwards;
+    }
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      opacity: 0; transform: translateY(20px);
+      animation: fadeUp 0.8s 1.2s ease forwards;
+    }
+
+    .btn {
+      padding: 0.9rem 2rem;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      font-family: 'Inter', sans-serif;
+      border: none;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold), #D4A574);
+      color: var(--bg-deep);
+      box-shadow: 0 4px 20px rgba(197, 148, 58, 0.3);
+    }
+    .btn-gold:hover { box-shadow: 0 6px 30px rgba(197, 148, 58, 0.4); }
+    .btn-glass {
+      background: var(--glass);
+      color: var(--text);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(10px);
+    }
+    .btn-glass:hover { background: var(--bg-card-hover); }
+
+    .hero-stats {
+      display: flex;
+      gap: 3rem;
+      margin-top: 4rem;
+      opacity: 0; transform: translateY(20px);
+      animation: fadeUp 0.8s 1.4s ease forwards;
+    }
+    .stat { text-align: center; }
+    .stat-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--gold-light);
+    }
+    .stat-label {
+      font-size: 0.75rem;
+      color: var(--text-dimmer);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-top: 0.25rem;
+    }
+
+    @keyframes fadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ==================== SECTIONS ==================== */
+    section { padding: 6rem 2rem; }
+    .section-inner { max-width: 1200px; margin: 0 auto; }
+    .section-header { text-align: center; margin-bottom: 4rem; }
+    .section-eyebrow {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.75rem;
+    }
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 600;
+      margin-bottom: 1rem;
+      line-height: 1.2;
+    }
+    .section-desc {
+      font-size: 1.05rem;
+      color: var(--text-dim);
+      max-width: 560px;
+      margin: 0 auto;
+      line-height: 1.7;
+    }
+
+    /* ==================== ALPHABET ==================== */
+    #alphabet { background: var(--bg-section); }
+
+    .alphabet-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+      gap: 1rem;
+      perspective: 1000px;
+    }
+
+    .letter-card {
+      aspect-ratio: 1;
+      perspective: 600px;
+      cursor: pointer;
+    }
+    .letter-card-inner {
+      width: 100%; height: 100%;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+      border-radius: 14px;
+    }
+    .letter-card:hover .letter-card-inner {
+      transform: rotateY(180deg);
+    }
+    .letter-front, .letter-back {
+      position: absolute;
+      width: 100%; height: 100%;
+      backface-visibility: hidden;
+      border-radius: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--glass-border);
+    }
+    .letter-front {
+      background: var(--bg-card);
+      backdrop-filter: blur(10px);
+      transition: border-color 0.3s, box-shadow 0.3s;
+    }
+    .letter-card:hover .letter-front {
+      border-color: rgba(197, 148, 58, 0.3);
+      box-shadow: 0 0 30px rgba(197, 148, 58, 0.1);
+    }
+    .letter-back {
+      background: linear-gradient(135deg, rgba(197, 148, 58, 0.15), rgba(197, 148, 58, 0.05));
+      border-color: rgba(197, 148, 58, 0.25);
+      transform: rotateY(180deg);
+      padding: 0.5rem;
+    }
+    .letter-ar {
+      font-family: 'Amiri', serif;
+      font-size: 2.75rem;
+      color: var(--text);
+      line-height: 1;
+      transition: color 0.3s;
+    }
+    .letter-card:hover .letter-ar { color: var(--gold-light); }
+    .letter-name {
+      font-size: 0.65rem;
+      color: var(--text-dimmer);
+      margin-top: 0.35rem;
+      letter-spacing: 0.05em;
+    }
+    .letter-back-ar {
+      font-family: 'Amiri', serif;
+      font-size: 1.75rem;
+      color: var(--gold-light);
+      margin-bottom: 0.25rem;
+    }
+    .letter-back-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.85rem;
+      color: var(--text);
+      font-weight: 600;
+    }
+    .letter-back-trans {
+      font-size: 0.65rem;
+      color: var(--text-dim);
+      margin-top: 0.15rem;
+    }
+    .letter-sound-icon {
+      position: absolute;
+      bottom: 8px; right: 8px;
+      width: 20px; height: 20px;
+      border-radius: 50%;
+      background: rgba(197, 148, 58, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .letter-sound-icon svg {
+      width: 10px; height: 10px;
+      fill: var(--gold-light);
+    }
+
+    .audio-hint {
+      text-align: center;
+      margin-top: 2rem;
+      font-size: 0.8rem;
+      color: var(--text-dimmer);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+    .audio-hint svg { width: 16px; height: 16px; fill: var(--gold); }
+
+    /* ==================== SENTENCE ANALYSIS ==================== */
+    #analysis {
+      background: linear-gradient(180deg, var(--bg-deep), var(--bg-section));
+    }
+
+    .analysis-container {
+      background: var(--bg-card);
+      border: 1px solid var(--glass-border);
+      border-radius: 20px;
+      padding: 3rem;
+      backdrop-filter: blur(10px);
+      position: relative;
+      overflow: hidden;
+    }
+    .analysis-container::before {
+      content: '';
+      position: absolute;
+      top: -50%; left: -50%;
+      width: 200%; height: 200%;
+      background: radial-gradient(circle at 30% 30%, rgba(197, 148, 58, 0.03), transparent 50%);
+      pointer-events: none;
+    }
+
+    .sentence-selector {
+      display: flex;
+      gap: 0.5rem;
+      justify-content: center;
+      margin-bottom: 2.5rem;
+      flex-wrap: wrap;
+    }
+    .sentence-btn {
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      color: var(--text-dim);
+      padding: 0.4rem 1rem;
+      border-radius: 100px;
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-family: 'Inter', sans-serif;
+    }
+    .sentence-btn:hover, .sentence-btn.active {
+      background: rgba(197, 148, 58, 0.15);
+      border-color: rgba(197, 148, 58, 0.3);
+      color: var(--gold-light);
+    }
+
+    .sentence-display { text-align: center; margin-bottom: 2rem; }
+    .sentence-arabic {
+      font-family: 'Amiri', serif;
+      font-size: clamp(2.25rem, 5vw, 3.75rem);
+      direction: rtl;
+      display: flex;
+      justify-content: center;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.75rem;
+    }
+    .word {
+      cursor: pointer;
+      padding: 0.3rem 0.75rem;
+      border-radius: 10px;
+      transition: all 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+      position: relative;
+    }
+    .word::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 50%; right: 50%;
+      height: 2px;
+      border-radius: 1px;
+      transition: all 0.3s;
+    }
+    .word:hover::after, .word.active::after {
+      left: 20%; right: 20%;
+    }
+    .word:hover, .word.active {
+      background: rgba(255,255,255,0.06);
+      transform: scale(1.05) translateY(-2px);
+    }
+    .word[data-role="verb"] { color: #F9CB80; }
+    .word[data-role="verb"]::after { background: #F9CB80; }
+    .word[data-role="subject"] { color: #7DD3B0; }
+    .word[data-role="subject"]::after { background: #7DD3B0; }
+    .word[data-role="object"] { color: #93C5FD; }
+    .word[data-role="object"]::after { background: #93C5FD; }
+    .word[data-role="preposition"] { color: #C4B5FD; }
+    .word[data-role="preposition"]::after { background: #C4B5FD; }
+    .word[data-role="particle"] { color: #FB7185; }
+    .word[data-role="particle"]::after { background: #FB7185; }
+    .word[data-role="predicate"] { color: #67E8F9; }
+    .word[data-role="predicate"]::after { background: #67E8F9; }
+
+    .sentence-translation {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.15rem;
+      color: var(--text-dimmer);
+      font-style: italic;
+    }
+
+    .word-info-panel {
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      border-radius: 14px;
+      padding: 2rem;
+      text-align: center;
+      min-height: 140px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.4s;
+      margin-bottom: 1.5rem;
+    }
+    .word-info-role {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 0.75rem;
+    }
+    .word-info-content {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      line-height: 1.65;
+      color: rgba(255,255,255,0.75);
+    }
+    .word-info-hint {
+      font-size: 0.9rem;
+      color: var(--text-dimmer);
+    }
+
+    .color-legend {
+      display: flex;
+      justify-content: center;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+    }
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.7rem;
+      letter-spacing: 0.05em;
+      color: var(--text-dimmer);
+    }
+    .legend-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+    }
+
+    /* ==================== GRAMMAR LESSONS ==================== */
+    #lessons {
+      background: var(--bg-section);
+    }
+
+    .lessons-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 1.5rem;
+    }
+    .lesson-card {
+      background: var(--bg-card);
+      border: 1px solid var(--glass-border);
+      border-radius: 16px;
+      padding: 2rem;
+      cursor: pointer;
+      transition: transform 0.4s, box-shadow 0.4s, border-color 0.3s;
+      transform-style: preserve-3d;
+      position: relative;
+      overflow: hidden;
+    }
+    .lesson-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--gold), var(--teal));
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .lesson-card:hover::before { opacity: 1; }
+    .lesson-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 40px rgba(0,0,0,0.3);
+      border-color: rgba(197, 148, 58, 0.2);
+    }
+
+    .lesson-num {
+      font-family: 'Amiri', serif;
+      font-size: 2.5rem;
+      color: rgba(197, 148, 58, 0.15);
+      position: absolute;
+      top: 1rem; right: 1.5rem;
+    }
+    .lesson-tag {
+      display: inline-block;
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.25rem 0.6rem;
+      border-radius: 4px;
+      margin-bottom: 1rem;
+    }
+    .tag-beginner { background: rgba(45, 212, 191, 0.15); color: var(--teal); }
+    .tag-intermediate { background: rgba(96, 165, 250, 0.15); color: var(--blue); }
+    .tag-advanced { background: rgba(167, 139, 250, 0.15); color: var(--purple); }
+
+    .lesson-title-ar {
+      font-family: 'Noto Naskh Arabic', serif;
+      font-size: 1.4rem;
+      color: var(--gold-light);
+      direction: rtl;
+      margin-bottom: 0.25rem;
+    }
+    .lesson-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.35rem;
+      font-weight: 600;
+      margin-bottom: 0.75rem;
+    }
+    .lesson-desc {
+      font-size: 0.875rem;
+      color: var(--text-dim);
+      line-height: 1.65;
+      margin-bottom: 1.25rem;
+    }
+    .lesson-meta {
+      display: flex;
+      gap: 1rem;
+      font-size: 0.7rem;
+      color: var(--text-dimmer);
+    }
+    .lesson-meta span {
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    /* ==================== PRACTICE ==================== */
+    #practice {
+      background: linear-gradient(180deg, var(--bg-deep), var(--bg-section));
+    }
+
+    .quiz-container {
+      max-width: 700px;
+      margin: 0 auto;
+    }
+    .quiz-card {
+      background: var(--bg-card);
+      border: 1px solid var(--glass-border);
+      border-radius: 20px;
+      padding: 3rem;
+      text-align: center;
+      backdrop-filter: blur(10px);
+    }
+    .quiz-progress {
+      display: flex;
+      gap: 0.5rem;
+      justify-content: center;
+      margin-bottom: 2rem;
+    }
+    .quiz-dot {
+      width: 32px; height: 4px;
+      border-radius: 2px;
+      background: var(--glass);
+      transition: background 0.3s;
+    }
+    .quiz-dot.done { background: var(--teal); }
+    .quiz-dot.current { background: var(--gold); }
+
+    .quiz-question-ar {
+      font-family: 'Amiri', serif;
+      font-size: 2.5rem;
+      direction: rtl;
+      color: var(--gold-light);
+      margin-bottom: 0.5rem;
+    }
+    .quiz-question {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.35rem;
+      margin-bottom: 0.5rem;
+    }
+    .quiz-instruction {
+      font-size: 0.9rem;
+      color: var(--text-dim);
+      margin-bottom: 2rem;
+    }
+
+    .quiz-options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+    }
+    .quiz-option {
+      background: var(--glass);
+      border: 1.5px solid var(--glass-border);
+      border-radius: 12px;
+      padding: 1rem;
+      cursor: pointer;
+      transition: all 0.3s;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.9rem;
+      color: var(--text);
+      text-align: center;
+    }
+    .quiz-option:hover {
+      border-color: rgba(197, 148, 58, 0.4);
+      background: rgba(197, 148, 58, 0.08);
+      transform: translateY(-1px);
+    }
+    .quiz-option.correct {
+      border-color: var(--teal);
+      background: rgba(45, 212, 191, 0.1);
+      color: var(--teal);
+    }
+    .quiz-option.wrong {
+      border-color: var(--rose);
+      background: rgba(251, 113, 133, 0.1);
+      color: var(--rose);
+    }
+    .quiz-option .opt-ar {
+      font-family: 'Noto Naskh Arabic', serif;
+      font-size: 1.1rem;
+      display: block;
+      margin-bottom: 0.25rem;
+      direction: rtl;
+    }
+
+    .quiz-feedback {
+      margin-top: 1.5rem;
+      padding: 1rem;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      display: none;
+    }
+    .quiz-feedback.show { display: block; }
+    .quiz-feedback.correct-fb {
+      background: rgba(45, 212, 191, 0.1);
+      border: 1px solid rgba(45, 212, 191, 0.2);
+      color: var(--teal);
+    }
+    .quiz-feedback.wrong-fb {
+      background: rgba(251, 113, 133, 0.1);
+      border: 1px solid rgba(251, 113, 133, 0.2);
+      color: var(--rose);
+    }
+    .quiz-next {
+      margin-top: 1.5rem;
+      display: none;
+    }
+    .quiz-next.show { display: inline-flex; }
+
+    .quiz-score {
+      display: none;
+      text-align: center;
+    }
+    .quiz-score.show { display: block; }
+    .score-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 4rem;
+      font-weight: 700;
+      color: var(--gold-light);
+    }
+    .score-label {
+      font-size: 1rem;
+      color: var(--text-dim);
+      margin-bottom: 1.5rem;
+    }
+
+    /* ==================== CTA ==================== */
+    .cta-section {
+      text-align: center;
+      padding: 8rem 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .cta-section::before {
+      content: '';
+      position: absolute;
+      top: 50%; left: 50%;
+      width: 600px; height: 600px;
+      transform: translate(-50%, -50%);
+      background: radial-gradient(circle, rgba(197, 148, 58, 0.08), transparent 60%);
+      pointer-events: none;
+    }
+    .cta-ar {
+      font-family: 'Amiri', serif;
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      direction: rtl;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 0.5rem;
+    }
+    .cta-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.75rem, 3vw, 2.5rem);
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+    .cta-desc {
+      font-size: 1.05rem;
+      color: var(--text-dim);
+      max-width: 450px;
+      margin: 0 auto 2.5rem;
+      line-height: 1.7;
+    }
+
+    /* ==================== FOOTER ==================== */
+    footer {
+      padding: 3rem 2rem;
+      border-top: 1px solid var(--glass-border);
+      text-align: center;
+    }
+    .footer-brand {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.25rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+    .footer-brand .ar { font-family: 'Amiri', serif; color: var(--gold); }
+    .footer-text {
+      font-size: 0.8rem;
+      color: var(--text-dimmer);
+    }
+
+    /* ==================== SCROLL ANIMATIONS ==================== */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+
+    /* ==================== 3D TILT ==================== */
+    .tilt-card {
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+
+    /* ==================== AUDIO INDICATOR ==================== */
+    .speaking-indicator {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      background: rgba(197, 148, 58, 0.9);
+      color: var(--bg-deep);
+      padding: 0.6rem 1.2rem;
+      border-radius: 100px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.3s, transform 0.3s;
+      z-index: 999;
+      pointer-events: none;
+    }
+    .speaking-indicator.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .sound-bars {
+      display: flex;
+      gap: 2px;
+      align-items: center;
+      height: 14px;
+    }
+    .sound-bar {
+      width: 3px;
+      background: var(--bg-deep);
+      border-radius: 2px;
+      animation: soundBar 0.6s ease-in-out infinite alternate;
+    }
+    .sound-bar:nth-child(1) { height: 4px; animation-delay: 0s; }
+    .sound-bar:nth-child(2) { height: 8px; animation-delay: 0.15s; }
+    .sound-bar:nth-child(3) { height: 12px; animation-delay: 0.3s; }
+    .sound-bar:nth-child(4) { height: 6px; animation-delay: 0.45s; }
+    @keyframes soundBar {
+      to { height: 14px; }
+    }
+
+    /* ==================== RESPONSIVE ==================== */
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .mobile-menu-btn { display: block; }
+      section { padding: 4rem 1.25rem; }
+      .alphabet-grid { grid-template-columns: repeat(auto-fill, minmax(80px, 1fr)); gap: 0.75rem; }
+      .letter-ar { font-size: 2rem; }
+      .sentence-arabic { gap: 0.5rem; }
+      .lessons-grid { grid-template-columns: 1fr; }
+      .quiz-options { grid-template-columns: 1fr; }
+      .hero-actions { flex-direction: column; align-items: center; }
+      .hero-stats { gap: 1.5rem; }
+      .analysis-container { padding: 1.5rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+      .reveal, .float-letter { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- SPEAKING INDICATOR -->
+  <div class="speaking-indicator" id="speakingIndicator">
+    <div class="sound-bars">
+      <div class="sound-bar"></div>
+      <div class="sound-bar"></div>
+      <div class="sound-bar"></div>
+      <div class="sound-bar"></div>
+    </div>
+    Speaking...
+  </div>
+
+  <!-- NAV -->
+  <nav id="mainNav">
+    <a href="#" class="nav-brand"><span class="ar">نحو</span> Nahw</a>
+    <button class="mobile-menu-btn" aria-label="Menu">☰</button>
+    <ul class="nav-links">
+      <li><a href="#alphabet">Alphabet</a></li>
+      <li><a href="#analysis">Analysis</a></li>
+      <li><a href="#lessons">Lessons</a></li>
+      <li><a href="#practice">Practice</a></li>
+      <li><a href="#cta" class="nav-cta">Start Free</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="hero">
+    <canvas id="heroCanvas"></canvas>
+    <div class="floating-letters" id="floatingLetters"></div>
+    <div class="hero-content">
+      <div class="hero-badge"><span class="badge-dot"></span> Interactive Arabic Grammar</div>
+      <div class="hero-calligraphy">عِلمُ النَّحو</div>
+      <div class="hero-subtitle-ar">أساسُ فهمِ اللُّغةِ العربيَّة</div>
+      <h1 class="hero-headline">Master Arabic grammar through 3D interaction and instant audio</h1>
+      <p class="hero-body">
+        Hover to hear. Click to understand. Every letter speaks, every sentence reveals its structure.
+      </p>
+      <div class="hero-actions">
+        <a href="#alphabet" class="btn btn-gold">Explore the Alphabet</a>
+        <a href="#analysis" class="btn btn-glass">Try Sentence Analysis</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><div class="stat-num">28</div><div class="stat-label">Letters</div></div>
+        <div class="stat"><div class="stat-num">10</div><div class="stat-label">Verb Forms</div></div>
+        <div class="stat"><div class="stat-num">∞</div><div class="stat-label">Roots to Explore</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ALPHABET -->
+  <section id="alphabet">
+    <div class="section-inner">
+      <div class="section-header reveal">
+        <div class="section-eyebrow">The Arabic Alphabet</div>
+        <h2 class="section-title">28 letters, each with a voice</h2>
+        <p class="section-desc">Hover over any letter to hear its pronunciation. Flip the card to see its name and transliteration.</p>
+      </div>
+      <div class="alphabet-grid" id="alphabetGrid"></div>
+      <div class="audio-hint reveal">
+        <svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
+        Hover over a letter to hear it pronounced
+      </div>
+    </div>
+  </section>
+
+  <!-- SENTENCE ANALYSIS -->
+  <section id="analysis">
+    <div class="section-inner">
+      <div class="section-header reveal">
+        <div class="section-eyebrow">Interactive Analysis</div>
+        <h2 class="section-title">Tap any word to see its role</h2>
+        <p class="section-desc">Real sentences, broken down piece by piece. Hover to hear, click to learn.</p>
+      </div>
+      <div class="analysis-container reveal">
+        <div class="sentence-selector" id="sentenceSelector"></div>
+        <div class="sentence-display">
+          <div class="sentence-arabic" id="sentenceArabic" role="group" aria-label="Arabic sentence"></div>
+          <div class="sentence-translation" id="sentenceTranslation"></div>
+        </div>
+        <div class="word-info-panel" id="wordInfoPanel">
+          <span class="word-info-hint">Click a word above to reveal its grammatical role</span>
+        </div>
+        <div class="color-legend">
+          <span class="legend-item"><span class="legend-dot" style="background:#F9CB80"></span> Verb</span>
+          <span class="legend-item"><span class="legend-dot" style="background:#7DD3B0"></span> Subject</span>
+          <span class="legend-item"><span class="legend-dot" style="background:#93C5FD"></span> Object</span>
+          <span class="legend-item"><span class="legend-dot" style="background:#C4B5FD"></span> Preposition</span>
+          <span class="legend-item"><span class="legend-dot" style="background:#FB7185"></span> Particle</span>
+          <span class="legend-item"><span class="legend-dot" style="background:#67E8F9"></span> Predicate</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LESSONS -->
+  <section id="lessons">
+    <div class="section-inner">
+      <div class="section-header reveal">
+        <div class="section-eyebrow">Curriculum</div>
+        <h2 class="section-title">A structured path through the language</h2>
+        <p class="section-desc">Each lesson builds on the last. Real Arabic from day one, with grammar that makes the meaning clear.</p>
+      </div>
+      <div class="lessons-grid" id="lessonsGrid"></div>
+    </div>
+  </section>
+
+  <!-- PRACTICE -->
+  <section id="practice">
+    <div class="section-inner">
+      <div class="section-header reveal">
+        <div class="section-eyebrow">Practice</div>
+        <h2 class="section-title">Test what you've learned</h2>
+        <p class="section-desc">Identify grammatical roles, case endings, and sentence types.</p>
+      </div>
+      <div class="quiz-container reveal">
+        <div class="quiz-card" id="quizCard">
+          <div class="quiz-progress" id="quizProgress"></div>
+          <div id="quizBody"></div>
+          <div class="quiz-score" id="quizScore">
+            <div class="score-num" id="scoreNum"></div>
+            <div class="score-label">Questions Correct</div>
+            <button class="btn btn-gold" onclick="startQuiz()">Try Again</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section" id="cta">
+    <div class="cta-ar">اِبدَأ رِحلَتَكَ الآنَ</div>
+    <h2 class="cta-title">Begin your journey with Arabic</h2>
+    <p class="cta-desc">
+      No account needed. Start with the alphabet, hear every letter, and build to full sentence analysis.
+    </p>
+    <a href="#alphabet" class="btn btn-gold" style="font-size:1.05rem; padding: 1rem 2.5rem;">
+      Start Learning Free
+    </a>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-brand"><span class="ar">نحو</span> Nahw</div>
+    <div class="footer-text">Arabic grammar, taught with care for the tradition. Built with interactive 3D &amp; audio.</div>
+  </footer>
+
+  <script>
+    // ========== DATA ==========
+    const ALPHABET = [
+      { ar: 'ا', name: 'Alif', trans: 'ā / a', sound: 'alif' },
+      { ar: 'ب', name: 'Bā', trans: 'b', sound: 'baa' },
+      { ar: 'ت', name: 'Tā', trans: 't', sound: 'taa' },
+      { ar: 'ث', name: 'Thā', trans: 'th', sound: 'thaa' },
+      { ar: 'ج', name: 'Jīm', trans: 'j', sound: 'jeem' },
+      { ar: 'ح', name: 'Ḥā', trans: 'ḥ', sound: 'haa' },
+      { ar: 'خ', name: 'Khā', trans: 'kh', sound: 'khaa' },
+      { ar: 'د', name: 'Dāl', trans: 'd', sound: 'daal' },
+      { ar: 'ذ', name: 'Dhāl', trans: 'dh', sound: 'dhaal' },
+      { ar: 'ر', name: 'Rā', trans: 'r', sound: 'raa' },
+      { ar: 'ز', name: 'Zāy', trans: 'z', sound: 'zaay' },
+      { ar: 'س', name: 'Sīn', trans: 's', sound: 'seen' },
+      { ar: 'ش', name: 'Shīn', trans: 'sh', sound: 'sheen' },
+      { ar: 'ص', name: 'Ṣād', trans: 'ṣ', sound: 'saad' },
+      { ar: 'ض', name: 'Ḍād', trans: 'ḍ', sound: 'daad' },
+      { ar: 'ط', name: 'Ṭā', trans: 'ṭ', sound: 'taa' },
+      { ar: 'ظ', name: 'Ẓā', trans: 'ẓ', sound: 'dhaa' },
+      { ar: 'ع', name: 'ʿAyn', trans: 'ʿ', sound: 'ayn' },
+      { ar: 'غ', name: 'Ghayn', trans: 'gh', sound: 'ghayn' },
+      { ar: 'ف', name: 'Fā', trans: 'f', sound: 'faa' },
+      { ar: 'ق', name: 'Qāf', trans: 'q', sound: 'qaaf' },
+      { ar: 'ك', name: 'Kāf', trans: 'k', sound: 'kaaf' },
+      { ar: 'ل', name: 'Lām', trans: 'l', sound: 'laam' },
+      { ar: 'م', name: 'Mīm', trans: 'm', sound: 'meem' },
+      { ar: 'ن', name: 'Nūn', trans: 'n', sound: 'noon' },
+      { ar: 'ه', name: 'Hā', trans: 'h', sound: 'haa' },
+      { ar: 'و', name: 'Wāw', trans: 'w', sound: 'waaw' },
+      { ar: 'ي', name: 'Yā', trans: 'y', sound: 'yaa' },
+    ];
+
+    const SENTENCES = [
+      {
+        id: 'verbal',
+        label: 'Verbal Sentence',
+        translation: '"The student wrote the lesson in the library."',
+        words: [
+          { ar: 'كَتَبَ', role: 'verb', info: '<strong>كَتَبَ</strong> (kataba) — Past-tense verb, 3rd person masculine singular. The root ك-ت-ب means "to write." Its form tells you: one male, action completed.' },
+          { ar: 'الطَّالِبُ', role: 'subject', info: '<strong>الطَّالِبُ</strong> (aṭ-ṭālibu) — Subject (fāʿil), nominative case (marfūʿ), shown by the ḍamma (-u). This is who performed the action.' },
+          { ar: 'الدَّرْسَ', role: 'object', info: '<strong>الدَّرْسَ</strong> (ad-darsa) — Direct object (mafʿūl bihi), accusative case (manṣūb), shown by the fatḥa (-a). This is what was acted upon.' },
+          { ar: 'فِي الْمَكْتَبَةِ', role: 'preposition', info: '<strong>فِي الْمَكْتَبَةِ</strong> (fī al-maktabati) — Prepositional phrase (jārr wa majrūr). The noun takes genitive case (majrūr), marked by kasra (-i).' },
+        ]
+      },
+      {
+        id: 'nominal',
+        label: 'Nominal Sentence',
+        translation: '"The book is useful."',
+        words: [
+          { ar: 'الْكِتَابُ', role: 'subject', info: '<strong>الْكِتَابُ</strong> (al-kitābu) — Subject (mubtadaʾ), nominative case (marfūʿ). In a nominal sentence, the subject comes first and is always definite.' },
+          { ar: 'مُفِيدٌ', role: 'predicate', info: '<strong>مُفِيدٌ</strong> (mufīdun) — Predicate (khabar), nominative case (marfūʿ) with tanwīn. It describes the subject and is usually indefinite.' },
+        ]
+      },
+      {
+        id: 'inna',
+        label: 'إنَّ Sentence',
+        translation: '"Indeed, knowledge is light."',
+        words: [
+          { ar: 'إِنَّ', role: 'particle', info: '<strong>إِنَّ</strong> (inna) — Emphatic particle. It enters a nominal sentence and changes the subject to accusative case (manṣūb). Used for emphasis: "indeed, verily."' },
+          { ar: 'الْعِلْمَ', role: 'object', info: '<strong>الْعِلْمَ</strong> (al-ʿilma) — Subject of إنَّ (ism inna), now in accusative case (manṣūb), shown by the fatḥa. The particle forced the case change.' },
+          { ar: 'نُورٌ', role: 'predicate', info: '<strong>نُورٌ</strong> (nūrun) — Predicate of إنَّ (khabar inna), remains in nominative case (marfūʿ) with tanwīn. "Light" — the metaphor for knowledge.' },
+        ]
+      },
+      {
+        id: 'kaana',
+        label: 'كانَ Sentence',
+        translation: '"The weather was beautiful."',
+        words: [
+          { ar: 'كَانَ', role: 'verb', info: '<strong>كَانَ</strong> (kāna) — Defective verb meaning "was." It enters a nominal sentence and changes the predicate to accusative case while the subject stays nominative.' },
+          { ar: 'الطَّقْسُ', role: 'subject', info: '<strong>الطَّقْسُ</strong> (aṭ-ṭaqsu) — Subject of كان (ism kāna), stays in nominative case (marfūʿ), shown by the ḍamma (-u).' },
+          { ar: 'جَمِيلًا', role: 'object', info: '<strong>جَمِيلًا</strong> (jamīlan) — Predicate of كان (khabar kāna), changed to accusative case (manṣūb), shown by the fatḥa with tanwīn (-an).' },
+        ]
+      }
+    ];
+
+    const LESSONS = [
+      { num: '١', titleAr: 'الحُروف العَربيَّة', title: 'The Arabic Alphabet', desc: 'Meet the 28 letters — their shapes, sounds, and how they connect. Learn to read from the very first minute.', tag: 'beginner', time: '15 min', exercises: 28 },
+      { num: '٢', titleAr: 'الجُملة الاسميَّة', title: 'The Nominal Sentence', desc: 'Subject and predicate — the simplest complete thought in Arabic. No verb needed.', tag: 'beginner', time: '20 min', exercises: 12 },
+      { num: '٣', titleAr: 'الجُملة الفِعليَّة', title: 'The Verbal Sentence', desc: 'Verb, doer, and object — how Arabic expresses actions and who performs them.', tag: 'beginner', time: '25 min', exercises: 15 },
+      { num: '٤', titleAr: 'عَلامات الإعراب', title: 'Case Endings', desc: 'Nominative, accusative, genitive — the markers that reveal the structure hiding in every sentence.', tag: 'intermediate', time: '30 min', exercises: 20 },
+      { num: '٥', titleAr: 'الإضافة', title: 'The Genitive Construction', desc: 'How Arabic expresses possession and belonging without a word for "of."', tag: 'intermediate', time: '25 min', exercises: 14 },
+      { num: '٦', titleAr: 'الحُروف النَّاسِخة', title: 'Particles That Govern', desc: 'إنَّ, أنَّ, كانَ and their sisters — words that reshape the entire sentence around them.', tag: 'intermediate', time: '35 min', exercises: 18 },
+      { num: '٧', titleAr: 'المَفعول بِهِ', title: 'The Direct Object', desc: 'Identifying what receives the action — the accusative case in practice.', tag: 'intermediate', time: '20 min', exercises: 16 },
+      { num: '٨', titleAr: 'أوزان الأفعال', title: 'Verb Forms & Patterns', desc: 'The ten verb forms (awzān) and how each one shifts meaning in a predictable, learnable way.', tag: 'advanced', time: '40 min', exercises: 30 },
+      { num: '٩', titleAr: 'الحال والتَّمييز', title: 'Ḥāl & Tamyīz', desc: 'Advanced accusative constructions — describing state and specifying meaning.', tag: 'advanced', time: '35 min', exercises: 22 },
+    ];
+
+    const QUIZ = [
+      {
+        ar: 'ذَهَبَ الوَلَدُ',
+        q: 'What is the role of الوَلَدُ?',
+        options: [
+          { ar: 'فاعل', label: 'Subject (Fāʿil)', correct: true },
+          { ar: 'مفعول به', label: 'Object (Mafʿūl bihi)' },
+          { ar: 'مبتدأ', label: 'Mubtadaʾ' },
+          { ar: 'خبر', label: 'Predicate (Khabar)' }
+        ],
+        explanation: 'الوَلَدُ is the doer (fāʿil) of the verb ذَهَبَ. The ḍamma (-u) confirms nominative case.'
+      },
+      {
+        ar: 'البَيتُ كَبيرٌ',
+        q: 'What type of sentence is this?',
+        options: [
+          { ar: 'جملة اسميَّة', label: 'Nominal (Ismiyya)', correct: true },
+          { ar: 'جملة فعليَّة', label: 'Verbal (Fiʿliyya)' },
+          { ar: 'شبه جملة', label: 'Semi-sentence' },
+          { ar: 'جملة شرطيَّة', label: 'Conditional' }
+        ],
+        explanation: 'It starts with a noun (البَيتُ), not a verb — this makes it a nominal sentence (jumla ismiyya).'
+      },
+      {
+        ar: 'قَرَأَ الطَّالِبُ الكِتَابَ',
+        q: 'Why does الكِتَابَ end with fatḥa?',
+        options: [
+          { ar: 'مفعول به منصوب', label: 'Accusative object', correct: true },
+          { ar: 'فاعل مرفوع', label: 'Nominative subject' },
+          { ar: 'مجرور', label: 'Genitive' },
+          { ar: 'مبتدأ', label: 'Mubtadaʾ' }
+        ],
+        explanation: 'الكِتَابَ is the direct object (mafʿūl bihi) — it receives the action of reading. The fatḥa (-a) marks the accusative case (manṣūb).'
+      },
+      {
+        ar: 'إِنَّ العِلمَ نُورٌ',
+        q: 'What did إِنَّ do to العِلمَ?',
+        options: [
+          { ar: 'نصبه', label: 'Made it accusative', correct: true },
+          { ar: 'رفعه', label: 'Made it nominative' },
+          { ar: 'جرّه', label: 'Made it genitive' },
+          { ar: 'لم يؤثّر', label: 'No effect' }
+        ],
+        explanation: 'إِنَّ changes its subject from nominative to accusative. العِلمَ has a fatḥa because it became ism inna (manṣūb).'
+      },
+      {
+        ar: 'فِي المَدرَسَةِ',
+        q: 'What case is المَدرَسَةِ in?',
+        options: [
+          { ar: 'مجرور', label: 'Genitive (Majrūr)', correct: true },
+          { ar: 'منصوب', label: 'Accusative (Manṣūb)' },
+          { ar: 'مرفوع', label: 'Nominative (Marfūʿ)' },
+          { ar: 'مبني', label: 'Indeclinable (Mabnī)' }
+        ],
+        explanation: 'After a preposition (فِي), nouns take the genitive case (majrūr). The kasra (-i) confirms this.'
+      }
+    ];
+
+    // ========== SPEECH ==========
+    let speechReady = false;
+    let arabicVoice = null;
+
+    function initSpeech() {
+      if (!('speechSynthesis' in window)) return;
+      const loadVoices = () => {
+        const voices = speechSynthesis.getVoices();
+        arabicVoice = voices.find(v => v.lang.startsWith('ar')) || null;
+        speechReady = true;
+      };
+      speechSynthesis.onvoiceschanged = loadVoices;
+      loadVoices();
+    }
+
+    function speak(text) {
+      if (!speechReady || !('speechSynthesis' in window)) return;
+      speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = 'ar-SA';
+      if (arabicVoice) utter.voice = arabicVoice;
+      utter.rate = 0.8;
+      utter.pitch = 1;
+
+      const indicator = document.getElementById('speakingIndicator');
+      indicator.classList.add('show');
+      utter.onend = () => indicator.classList.remove('show');
+      utter.onerror = () => indicator.classList.remove('show');
+      setTimeout(() => indicator.classList.remove('show'), 3000);
+
+      speechSynthesis.speak(utter);
+    }
+
+    // ========== HERO CANVAS ==========
+    function initHeroCanvas() {
+      const canvas = document.getElementById('heroCanvas');
+      const ctx = canvas.getContext('2d');
+      let w, h, particles = [];
+
+      function resize() {
+        w = canvas.width = canvas.offsetWidth;
+        h = canvas.height = canvas.offsetHeight;
+      }
+      resize();
+      window.addEventListener('resize', resize);
+
+      for (let i = 0; i < 60; i++) {
+        particles.push({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          vx: (Math.random() - 0.5) * 0.3,
+          vy: (Math.random() - 0.5) * 0.3,
+          r: Math.random() * 2 + 0.5,
+          alpha: Math.random() * 0.3 + 0.05,
+        });
+      }
+
+      function draw() {
+        ctx.clearRect(0, 0, w, h);
+        particles.forEach(p => {
+          p.x += p.vx;
+          p.y += p.vy;
+          if (p.x < 0) p.x = w;
+          if (p.x > w) p.x = 0;
+          if (p.y < 0) p.y = h;
+          if (p.y > h) p.y = 0;
+
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(197, 148, 58, ${p.alpha})`;
+          ctx.fill();
+        });
+
+        particles.forEach((a, i) => {
+          particles.slice(i + 1).forEach(b => {
+            const dx = a.x - b.x, dy = a.y - b.y;
+            const dist = Math.sqrt(dx * dx + dy * dy);
+            if (dist < 150) {
+              ctx.beginPath();
+              ctx.moveTo(a.x, a.y);
+              ctx.lineTo(b.x, b.y);
+              ctx.strokeStyle = `rgba(197, 148, 58, ${0.03 * (1 - dist / 150)})`;
+              ctx.lineWidth = 0.5;
+              ctx.stroke();
+            }
+          });
+        });
+        requestAnimationFrame(draw);
+      }
+      draw();
+    }
+
+    // ========== FLOATING LETTERS ==========
+    function initFloatingLetters() {
+      const container = document.getElementById('floatingLetters');
+      const letters = ['ع', 'ن', 'ك', 'ب', 'م', 'ل', 'ف', 'ق', 'ح', 'س', 'ر', 'و'];
+      letters.forEach((l, i) => {
+        const el = document.createElement('span');
+        el.className = 'float-letter';
+        el.textContent = l;
+        el.style.fontSize = (Math.random() * 60 + 30) + 'px';
+        el.style.left = (Math.random() * 90 + 5) + '%';
+        el.style.top = (Math.random() * 80 + 10) + '%';
+        el.style.animationDelay = (i * 1.7) + 's';
+        el.style.animationDuration = (18 + Math.random() * 10) + 's';
+        container.appendChild(el);
+      });
+    }
+
+    // ========== ALPHABET GRID ==========
+    function buildAlphabet() {
+      const grid = document.getElementById('alphabetGrid');
+      ALPHABET.forEach((letter, i) => {
+        const card = document.createElement('div');
+        card.className = 'letter-card reveal';
+        card.style.transitionDelay = `${Math.min(i * 0.03, 0.8)}s`;
+        card.innerHTML = `
+          <div class="letter-card-inner">
+            <div class="letter-front">
+              <div class="letter-ar">${letter.ar}</div>
+              <div class="letter-name">${letter.name}</div>
+            </div>
+            <div class="letter-back">
+              <div class="letter-back-ar">${letter.ar}</div>
+              <div class="letter-back-name">${letter.name}</div>
+              <div class="letter-back-trans">/${letter.trans}/</div>
+              <div class="letter-sound-icon"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg></div>
+            </div>
+          </div>
+        `;
+        let hoverTimeout;
+        card.addEventListener('mouseenter', () => {
+          hoverTimeout = setTimeout(() => speak(letter.ar), 200);
+        });
+        card.addEventListener('mouseleave', () => {
+          clearTimeout(hoverTimeout);
+        });
+        card.addEventListener('click', () => speak(letter.ar));
+        grid.appendChild(card);
+      });
+    }
+
+    // ========== SENTENCE ANALYSIS ==========
+    function buildAnalysis() {
+      const selector = document.getElementById('sentenceSelector');
+      SENTENCES.forEach((s, i) => {
+        const btn = document.createElement('button');
+        btn.className = 'sentence-btn' + (i === 0 ? ' active' : '');
+        btn.textContent = s.label;
+        btn.onclick = () => loadSentence(i);
+        selector.appendChild(btn);
+      });
+      loadSentence(0);
+    }
+
+    function loadSentence(idx) {
+      const s = SENTENCES[idx];
+      document.querySelectorAll('.sentence-btn').forEach((b, i) => b.classList.toggle('active', i === idx));
+
+      const container = document.getElementById('sentenceArabic');
+      container.innerHTML = '';
+      s.words.forEach(w => {
+        const span = document.createElement('span');
+        span.className = 'word';
+        span.dataset.role = w.role;
+        span.textContent = w.ar;
+        span.tabIndex = 0;
+
+        const showInfo = () => {
+          container.querySelectorAll('.word').forEach(el => el.classList.remove('active'));
+          span.classList.add('active');
+          const panel = document.getElementById('wordInfoPanel');
+          panel.innerHTML = `
+            <div class="word-info-role" style="color: ${getRoleColor(w.role)}">${w.role}</div>
+            <div class="word-info-content">${w.info}</div>
+          `;
+        };
+        span.addEventListener('click', showInfo);
+        span.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); showInfo(); } });
+        span.addEventListener('mouseenter', () => speak(w.ar));
+        container.appendChild(span);
+      });
+
+      document.getElementById('sentenceTranslation').textContent = s.translation;
+      document.getElementById('wordInfoPanel').innerHTML = '<span class="word-info-hint">Click a word above to reveal its grammatical role</span>';
+    }
+
+    function getRoleColor(role) {
+      const colors = { verb: '#F9CB80', subject: '#7DD3B0', object: '#93C5FD', preposition: '#C4B5FD', particle: '#FB7185', predicate: '#67E8F9' };
+      return colors[role] || '#fff';
+    }
+
+    // ========== LESSONS ==========
+    function buildLessons() {
+      const grid = document.getElementById('lessonsGrid');
+      LESSONS.forEach((l, i) => {
+        const card = document.createElement('div');
+        card.className = 'lesson-card tilt-card reveal';
+        card.style.transitionDelay = `${i * 0.08}s`;
+        card.innerHTML = `
+          <div class="lesson-num">${l.num}</div>
+          <span class="lesson-tag tag-${l.tag}">${l.tag}</span>
+          <div class="lesson-title-ar">${l.titleAr}</div>
+          <h3 class="lesson-title">${l.title}</h3>
+          <p class="lesson-desc">${l.desc}</p>
+          <div class="lesson-meta">
+            <span>⏱ ${l.time}</span>
+            <span>📝 ${l.exercises} exercises</span>
+          </div>
+        `;
+        // 3D tilt
+        card.addEventListener('mousemove', e => {
+          const rect = card.getBoundingClientRect();
+          const x = (e.clientX - rect.left) / rect.width - 0.5;
+          const y = (e.clientY - rect.top) / rect.height - 0.5;
+          card.style.transform = `perspective(800px) rotateY(${x * 8}deg) rotateX(${-y * 8}deg) translateY(-4px)`;
+        });
+        card.addEventListener('mouseleave', () => {
+          card.style.transform = '';
+        });
+        grid.appendChild(card);
+      });
+    }
+
+    // ========== QUIZ ==========
+    let quizIdx = 0, quizCorrect = 0;
+
+    function startQuiz() {
+      quizIdx = 0;
+      quizCorrect = 0;
+      document.getElementById('quizScore').classList.remove('show');
+      loadQuestion();
+    }
+
+    function loadQuestion() {
+      const q = QUIZ[quizIdx];
+      const progress = document.getElementById('quizProgress');
+      progress.innerHTML = QUIZ.map((_, i) =>
+        `<div class="quiz-dot ${i < quizIdx ? 'done' : ''} ${i === quizIdx ? 'current' : ''}"></div>`
+      ).join('');
+
+      const body = document.getElementById('quizBody');
+      body.innerHTML = `
+        <div class="quiz-question-ar">${q.ar}</div>
+        <div class="quiz-question">${q.q}</div>
+        <div class="quiz-instruction">Select the correct answer</div>
+        <div class="quiz-options" id="quizOptions">
+          ${q.options.map((o, i) => `
+            <button class="quiz-option" data-idx="${i}" onclick="checkAnswer(${i})">
+              <span class="opt-ar">${o.ar}</span>
+              ${o.label}
+            </button>
+          `).join('')}
+        </div>
+        <div class="quiz-feedback" id="quizFeedback"></div>
+        <button class="btn btn-glass quiz-next" id="quizNext" onclick="nextQuestion()">Next Question →</button>
+      `;
+    }
+
+    function checkAnswer(idx) {
+      const q = QUIZ[quizIdx];
+      const isCorrect = q.options[idx].correct;
+      if (isCorrect) quizCorrect++;
+
+      document.querySelectorAll('.quiz-option').forEach((btn, i) => {
+        btn.disabled = true;
+        btn.style.pointerEvents = 'none';
+        if (q.options[i].correct) btn.classList.add('correct');
+        if (i === idx && !isCorrect) btn.classList.add('wrong');
+      });
+
+      const fb = document.getElementById('quizFeedback');
+      fb.className = `quiz-feedback show ${isCorrect ? 'correct-fb' : 'wrong-fb'}`;
+      fb.textContent = isCorrect ? '✓ Correct! ' + q.explanation : '✗ Not quite. ' + q.explanation;
+
+      document.getElementById('quizNext').classList.add('show');
+    }
+
+    function nextQuestion() {
+      quizIdx++;
+      if (quizIdx >= QUIZ.length) {
+        document.getElementById('quizBody').innerHTML = '';
+        document.getElementById('quizProgress').innerHTML = QUIZ.map(() => '<div class="quiz-dot done"></div>').join('');
+        const score = document.getElementById('quizScore');
+        document.getElementById('scoreNum').textContent = `${quizCorrect}/${QUIZ.length}`;
+        score.classList.add('show');
+      } else {
+        loadQuestion();
+      }
+    }
+
+    // ========== NAV SCROLL + REVEAL FALLBACK ==========
+    window.addEventListener('scroll', () => {
+      document.getElementById('mainNav').classList.toggle('scrolled', window.scrollY > 40);
+      // Fallback reveal on scroll
+      document.querySelectorAll('.reveal:not(.visible)').forEach(el => {
+        const rect = el.getBoundingClientRect();
+        if (rect.top < window.innerHeight + 50) el.classList.add('visible');
+      });
+    }, { passive: true });
+
+    // ========== SCROLL REVEAL ==========
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.05, rootMargin: '0px 0px 50px 0px' });
+
+    function observeReveals() {
+      document.querySelectorAll('.reveal:not(.visible)').forEach(el => revealObserver.observe(el));
+    }
+
+    // ========== INIT ==========
+    document.addEventListener('DOMContentLoaded', () => {
+      initSpeech();
+      initHeroCanvas();
+      initFloatingLetters();
+      buildAlphabet();
+      buildAnalysis();
+      buildLessons();
+      startQuiz();
+
+      requestAnimationFrame(() => {
+        requestAnimationFrame(observeReveals);
+        // Fallback: reveal anything already in viewport
+        setTimeout(() => {
+          document.querySelectorAll('.reveal:not(.visible)').forEach(el => {
+            const rect = el.getBoundingClientRect();
+            if (rect.top < window.innerHeight + 100) el.classList.add('visible');
+          });
+        }, 300);
+      });
+    });
+  </script>
+</body>
+</html>
