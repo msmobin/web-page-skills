@@ -230,6 +230,43 @@
       font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; font-weight: 600;
       color: var(--purple); margin-bottom: 0.6rem;
     }
+    /* Q&A */
+    .qa-question-label {
+      font-size: 0.85rem; font-weight: 600; color: var(--gold);
+      text-transform: uppercase; letter-spacing: 0.08em;
+      margin: 1rem 0 0.5rem; padding: 0.3rem 0.6rem;
+      background: var(--table-head); border-radius: 6px; display: inline-block;
+    }
+    .qa-answer-wrap {
+      margin: 1rem 0 1.25rem; position: relative;
+    }
+    .qa-answer-label {
+      font-size: 0.85rem; font-weight: 600; color: var(--purple);
+      text-transform: uppercase; letter-spacing: 0.08em;
+      margin-bottom: 0.4rem; padding: 0.3rem 0.6rem;
+      background: rgba(107,91,174,0.1); border-radius: 6px; display: inline-block;
+      cursor: pointer;
+    }
+    .qa-hover-hint {
+      font-weight: 400; font-size: 0.7rem; text-transform: none; letter-spacing: 0;
+      color: var(--text-dimmer); font-style: italic;
+    }
+    .qa-answer-content {
+      background: var(--bg-card); border: 2px dashed var(--purple);
+      border-radius: 10px; padding: 1rem 1.25rem; position: relative;
+      filter: blur(5px); opacity: 0.4; transition: filter 0.3s, opacity 0.3s;
+      user-select: none; -webkit-user-select: none;
+    }
+    .qa-answer-wrap:hover .qa-answer-content,
+    .qa-answer-wrap.revealed .qa-answer-content {
+      filter: blur(0); opacity: 1; user-select: auto; -webkit-user-select: auto;
+    }
+    .qa-answer-wrap:hover .qa-hover-hint { display: none; }
+    .qa-answer-wrap:hover .qa-answer-label::after {
+      content: ' (visible)'; font-weight: 400; font-size: 0.7rem;
+      text-transform: none; letter-spacing: 0; color: var(--teal); font-style: italic;
+    }
+
     .exercise-item {
       font-size: calc(0.9rem * var(--en-scale)); color: var(--text-dim); line-height: 1.7;
       padding: 0.25rem 0 0.25rem 0.85rem; border-left: 2px solid rgba(167,139,250,0.2);
@@ -450,7 +487,7 @@
             <div class="card-num">3</div>
             <h2 class="card-title">2. Nouns (<span class="speakable" data-ar="الأسماء" tabindex="0">الأسماء</span> — al-Asmā&#x27;)</h2>
             <p class="card-preview"></p>
-            <div class="card-meta">3 topics</div>
+            <div class="card-meta">4 topics</div>
           </div>
         </div>
         <div class="card-3d h1-card" onclick="showH2(3)" tabindex="0"
@@ -503,7 +540,7 @@
           <div class="card-inner">
             <div class="card-num">9</div>
             <h2 class="card-title">8. Practice Exercises (<span class="speakable" data-ar="تَمَارِين" tabindex="0">تَمَارِين</span>)</h2>
-            <p class="card-preview">Exercise 1 — Identify the gender</p>
+            <p class="card-preview">Test what you learnt</p>
             <div class="card-meta">View content</div>
           </div>
         </div>
@@ -532,6 +569,9 @@
       <div class="cards-grid h2-grid">
         
       </div>
+      <div style="text-align:center;margin-top:2rem;">
+        <button class="back-btn" onclick="showDashboard()">&#8592; Back to Dashboard</button>
+      </div>
     </div>
     <div class="view h2-view" id="h2-view-1" style="display:none">
       <button class="back-btn" onclick="showDashboard()">&#8592; Back to Dashboard</button>
@@ -543,6 +583,9 @@
       <div class="h1-body-content"><div class="lesson-table-wrap"><table class="lesson-table"><thead><tr><th>Letter (Isolated)</th><th>Name</th><th>Transliteration</th><th>Sound (approx.)</th></tr></thead><tbody><tr><td><span class="speakable" data-ar="ا" tabindex="0">ا</span></td><td>Alif</td><td>ā / a</td><td>Long &#x27;a&#x27; as in father</td></tr><tr><td><span class="speakable" data-ar="ب" tabindex="0">ب</span></td><td>Ba</td><td>b</td><td>&#x27;b&#x27; as in book</td></tr><tr><td><span class="speakable" data-ar="ت" tabindex="0">ت</span></td><td>Ta</td><td>t</td><td>&#x27;t&#x27; as in table</td></tr><tr><td><span class="speakable" data-ar="ث" tabindex="0">ث</span></td><td>Tha</td><td>th</td><td>&#x27;th&#x27; as in think</td></tr><tr><td><span class="speakable" data-ar="ج" tabindex="0">ج</span></td><td>Jim</td><td>j</td><td>&#x27;j&#x27; as in jam</td></tr><tr><td><span class="speakable" data-ar="ح" tabindex="0">ح</span></td><td>Ha</td><td>ḥ</td><td>Heavy &#x27;h&#x27; from the throat</td></tr><tr><td><span class="speakable" data-ar="خ" tabindex="0">خ</span></td><td>Kha</td><td>kh</td><td>Like &#x27;ch&#x27; in Bach</td></tr><tr><td><span class="speakable" data-ar="د" tabindex="0">د</span></td><td>Dal</td><td>d</td><td>&#x27;d&#x27; as in door</td></tr><tr><td><span class="speakable" data-ar="ذ" tabindex="0">ذ</span></td><td>Dhal</td><td>dh</td><td>&#x27;th&#x27; as in this</td></tr><tr><td><span class="speakable" data-ar="ر" tabindex="0">ر</span></td><td>Ra</td><td>r</td><td>Rolled &#x27;r&#x27;</td></tr><tr><td><span class="speakable" data-ar="ز" tabindex="0">ز</span></td><td>Zayn</td><td>z</td><td>&#x27;z&#x27; as in zero</td></tr><tr><td><span class="speakable" data-ar="س" tabindex="0">س</span></td><td>Sin</td><td>s</td><td>&#x27;s&#x27; as in sun</td></tr><tr><td><span class="speakable" data-ar="ش" tabindex="0">ش</span></td><td>Shin</td><td>sh</td><td>&#x27;sh&#x27; as in shop</td></tr><tr><td><span class="speakable" data-ar="ص" tabindex="0">ص</span></td><td>Sad</td><td>ṣ</td><td>Emphatic &#x27;s&#x27;</td></tr><tr><td><span class="speakable" data-ar="ض" tabindex="0">ض</span></td><td>Dad</td><td>ḍ</td><td>Emphatic &#x27;d&#x27;</td></tr><tr><td><span class="speakable" data-ar="ط" tabindex="0">ط</span></td><td>Ta</td><td>ṭ</td><td>Emphatic &#x27;t&#x27;</td></tr><tr><td><span class="speakable" data-ar="ظ" tabindex="0">ظ</span></td><td>Dha</td><td>ẓ</td><td>Emphatic &#x27;dh&#x27;</td></tr><tr><td><span class="speakable" data-ar="ع" tabindex="0">ع</span></td><td>Ayn</td><td>&#x27;</td><td>Deep guttural sound</td></tr><tr><td><span class="speakable" data-ar="غ" tabindex="0">غ</span></td><td>Ghayn</td><td>gh</td><td>Guttural &#x27;r&#x27; (French)</td></tr><tr><td><span class="speakable" data-ar="ف" tabindex="0">ف</span></td><td>Fa</td><td>f</td><td>&#x27;f&#x27; as in fish</td></tr><tr><td><span class="speakable" data-ar="ق" tabindex="0">ق</span></td><td>Qaf</td><td>q</td><td>Deep &#x27;k&#x27; from throat</td></tr><tr><td><span class="speakable" data-ar="ك" tabindex="0">ك</span></td><td>Kaf</td><td>k</td><td>&#x27;k&#x27; as in king</td></tr><tr><td><span class="speakable" data-ar="ل" tabindex="0">ل</span></td><td>Lam</td><td>l</td><td>&#x27;l&#x27; as in light</td></tr><tr><td><span class="speakable" data-ar="م" tabindex="0">م</span></td><td>Mim</td><td>m</td><td>&#x27;m&#x27; as in moon</td></tr><tr><td><span class="speakable" data-ar="ن" tabindex="0">ن</span></td><td>Nun</td><td>n</td><td>&#x27;n&#x27; as in noon</td></tr><tr><td><span class="speakable" data-ar="ه" tabindex="0">ه</span></td><td>Ha</td><td>h</td><td>&#x27;h&#x27; as in house</td></tr><tr><td><span class="speakable" data-ar="و" tabindex="0">و</span></td><td>Waw</td><td>w / ū</td><td>&#x27;w&#x27; or long &#x27;oo&#x27;</td></tr><tr><td><span class="speakable" data-ar="ي" tabindex="0">ي</span></td><td>Ya</td><td>y / ī</td><td>&#x27;y&#x27; or long &#x27;ee&#x27;</td></tr></tbody></table></div></div>
       <div class="cards-grid h2-grid">
         
+      </div>
+      <div style="text-align:center;margin-top:2rem;">
+        <button class="back-btn" onclick="showDashboard()">&#8592; Back to Dashboard</button>
       </div>
     </div>
     <div class="view h2-view" id="h2-view-2" style="display:none">
@@ -582,6 +625,18 @@
                 <div class="card-meta">2 items</div>
               </div>
             </div>
+            <div class="card-3d h2-card" onclick="showContent(2,3)" tabindex="0"
+                 onkeydown="if(event.key==='Enter')showContent(2,3)">
+              <div class="card-inner">
+                <div class="card-num">4</div>
+                <h3 class="card-title">2.4 Case — TBD</h3>
+                <p class="card-preview">Fron Samad/Kashem note</p>
+                <div class="card-meta">1 items</div>
+              </div>
+            </div>
+      </div>
+      <div style="text-align:center;margin-top:2rem;">
+        <button class="back-btn" onclick="showDashboard()">&#8592; Back to Dashboard</button>
       </div>
     </div>
     <div class="view h2-view" id="h2-view-3" style="display:none">
@@ -594,6 +649,9 @@
       <div class="h1-body-content"><div class="lesson-table-wrap"><table class="lesson-table"><thead><tr><th>Pronoun (Arabic)</th><th>Transliteration</th><th>English</th></tr></thead><tbody><tr><td><span class="speakable" data-ar="أَنَا" tabindex="0">أَنَا</span></td><td>anā</td><td>I</td></tr><tr><td><span class="speakable" data-ar="أَنْتَ" tabindex="0">أَنْتَ</span></td><td>anta</td><td>You (m. singular)</td></tr><tr><td><span class="speakable" data-ar="أَنْتِ" tabindex="0">أَنْتِ</span></td><td>anti</td><td>You (f. singular)</td></tr><tr><td><span class="speakable" data-ar="هُوَ" tabindex="0">هُوَ</span></td><td>huwa</td><td>He / It (m.)</td></tr><tr><td><span class="speakable" data-ar="هِيَ" tabindex="0">هِيَ</span></td><td>hiya</td><td>She / It (f.)</td></tr><tr><td><span class="speakable" data-ar="نَحْنُ" tabindex="0">نَحْنُ</span></td><td>naḥnu</td><td>We</td></tr><tr><td><span class="speakable" data-ar="أَنْتُمَا" tabindex="0">أَنْتُمَا</span></td><td>antumā</td><td>You (dual)</td></tr><tr><td><span class="speakable" data-ar="أَنْتُمْ" tabindex="0">أَنْتُمْ</span></td><td>antum</td><td>You (m. plural)</td></tr><tr><td><span class="speakable" data-ar="أَنْتُنَّ" tabindex="0">أَنْتُنَّ</span></td><td>antunna</td><td>You (f. plural)</td></tr><tr><td><span class="speakable" data-ar="هُمَا" tabindex="0">هُمَا</span></td><td>humā</td><td>They (dual)</td></tr><tr><td><span class="speakable" data-ar="هُمْ" tabindex="0">هُمْ</span></td><td>hum</td><td>They (m. plural)</td></tr><tr><td><span class="speakable" data-ar="هُنَّ" tabindex="0">هُنَّ</span></td><td>hunna</td><td>They (f. plural)</td></tr></tbody></table></div></div>
       <div class="cards-grid h2-grid">
         
+      </div>
+      <div style="text-align:center;margin-top:2rem;">
+        <button class="back-btn" onclick="showDashboard()">&#8592; Back to Dashboard</button>
       </div>
     </div>
     <div class="view h2-view" id="h2-view-4" style="display:none">
@@ -634,6 +692,9 @@
               </div>
             </div>
       </div>
+      <div style="text-align:center;margin-top:2rem;">
+        <button class="back-btn" onclick="showDashboard()">&#8592; Back to Dashboard</button>
+      </div>
     </div>
     <div class="view h2-view" id="h2-view-5" style="display:none">
       <button class="back-btn" onclick="showDashboard()">&#8592; Back to Dashboard</button>
@@ -664,6 +725,9 @@
               </div>
             </div>
       </div>
+      <div style="text-align:center;margin-top:2rem;">
+        <button class="back-btn" onclick="showDashboard()">&#8592; Back to Dashboard</button>
+      </div>
     </div>
     <div class="view h2-view" id="h2-view-6" style="display:none">
       <button class="back-btn" onclick="showDashboard()">&#8592; Back to Dashboard</button>
@@ -675,6 +739,9 @@
       <div class="h1-body-content"><div class="lesson-table-wrap"><table class="lesson-table"><thead><tr><th>Case</th><th>Arabic Name</th><th>Ending (Indefinite)</th><th>Ending (Definite)</th><th>Use</th></tr></thead><tbody><tr><td>Nominative</td><td><span class="speakable" data-ar="المَرْفُوع" tabindex="0">المَرْفُوع</span></td><td><span class="speakable" data-ar="ـُ" tabindex="0">ـُ</span>  (-un)</td><td><span class="speakable" data-ar="ـُ" tabindex="0">ـُ</span>  (-u)</td><td>Subject of sentence</td></tr><tr><td>Accusative</td><td><span class="speakable" data-ar="المَنْصُوب" tabindex="0">المَنْصُوب</span></td><td><span class="speakable" data-ar="ـَ" tabindex="0">ـَ</span>  (-an)</td><td><span class="speakable" data-ar="ـَ" tabindex="0">ـَ</span>  (-a)</td><td>Object; after certain words</td></tr><tr><td>Genitive</td><td><span class="speakable" data-ar="المَجْرُور" tabindex="0">المَجْرُور</span></td><td><span class="speakable" data-ar="ـِ" tabindex="0">ـِ</span>  (-in)</td><td><span class="speakable" data-ar="ـِ" tabindex="0">ـِ</span>  (-i)</td><td>After prepositions; possession</td></tr></tbody></table></div><p class="lesson-p">Example: <span class="speakable" data-ar="كِتَابٌ" tabindex="0">كِتَابٌ</span> (kitābun — nominative), <span class="speakable" data-ar="كِتَابًا" tabindex="0">كِتَابًا</span> (kitāban — accusative), <span class="speakable" data-ar="كِتَابٍ" tabindex="0">كِتَابٍ</span> (kitābin — genitive)</p></div>
       <div class="cards-grid h2-grid">
         
+      </div>
+      <div style="text-align:center;margin-top:2rem;">
+        <button class="back-btn" onclick="showDashboard()">&#8592; Back to Dashboard</button>
       </div>
     </div>
     <div class="view h2-view" id="h2-view-7" style="display:none">
@@ -688,6 +755,9 @@
       <div class="cards-grid h2-grid">
         
       </div>
+      <div style="text-align:center;margin-top:2rem;">
+        <button class="back-btn" onclick="showDashboard()">&#8592; Back to Dashboard</button>
+      </div>
     </div>
     <div class="view h2-view" id="h2-view-8" style="display:none">
       <button class="back-btn" onclick="showDashboard()">&#8592; Back to Dashboard</button>
@@ -696,9 +766,12 @@
         <h2 class="view-title">8. Practice Exercises (<span class="speakable" data-ar="تَمَارِين" tabindex="0">تَمَارِين</span>)</h2>
         
       </div>
-      <div class="h1-body-content"><div class="exercise-block"><h4 class="exercise-title">Exercise 1 — Identify the gender</h4><h4 class="lesson-section-label">For each noun below, decide if it is masculine or feminine:</h4><p class="lesson-p"><span class="speakable" data-ar="مَدِينَة" tabindex="0">مَدِينَة</span>  (madīna — city)</p><p class="lesson-p"><span class="speakable" data-ar="رَجُل" tabindex="0">رَجُل</span>  (rajul — man)</p><p class="lesson-p"><span class="speakable" data-ar="سَيَّارَة" tabindex="0">سَيَّارَة</span>  (sayyāra — car)</p><p class="lesson-p"><span class="speakable" data-ar="وَلَد" tabindex="0">وَلَد</span>  (walad — boy)</p><p class="lesson-p"><span class="speakable" data-ar="غُرْفَة" tabindex="0">غُرْفَة</span>  (ghurfa — room)</p></div><div class="exercise-block"><h4 class="exercise-title">Exercise 2 — Add the definite article <span class="speakable" data-ar="ال" tabindex="0">ال</span></h4><p class="lesson-p">Make the following nouns definite. Remember: sun letters cause assimilation.</p><div class="exercise-item"><span class="speakable" data-ar="شَجَرَة" tabindex="0">شَجَرَة</span>  (shajara — tree)  →  ___</div><div class="exercise-item"><span class="speakable" data-ar="قَمَر" tabindex="0">قَمَر</span>  (qamar — moon)  →  ___</div><div class="exercise-item"><span class="speakable" data-ar="نَهَار" tabindex="0">نَهَار</span>  (nahār — daytime)  →  ___</div><div class="exercise-item"><span class="speakable" data-ar="كَلِمَة" tabindex="0">كَلِمَة</span>  (kalima — word)  →  ___</div></div><div class="exercise-block"><h4 class="exercise-title">Exercise 3 — Conjugate the verb</h4><p class="lesson-p">Conjugate the verb <span class="speakable" data-ar="ذَهَبَ" tabindex="0">ذَهَبَ</span> (dhahaba — to go) in the past tense for: he, she, I, we.</p><div class="exercise-item">He:  ___</div><div class="exercise-item">She:  ___</div><div class="exercise-item">I:   ___</div><div class="exercise-item">We:  ___</div></div></div>
+      <div class="h1-body-content"><h4 class="lesson-section-label">Test what you learnt</h4><div class="exercise-block"><h4 class="exercise-title">Exercise 1 — Identify the gender</h4><div class="qa-question-label">Question</div><h4 class="lesson-section-label">For each noun below, decide if it is masculine or feminine:</h4><p class="lesson-p"><span class="speakable" data-ar="مَدِينَة" tabindex="0">مَدِينَة</span>  (madīna — city)</p><p class="lesson-p"><span class="speakable" data-ar="رَجُل" tabindex="0">رَجُل</span>  (rajul — man)</p><p class="lesson-p"><span class="speakable" data-ar="سَيَّارَة" tabindex="0">سَيَّارَة</span>  (sayyāra — car)</p><p class="lesson-p"><span class="speakable" data-ar="وَلَد" tabindex="0">وَلَد</span>  (walad — boy)</p><p class="lesson-p"><span class="speakable" data-ar="غُرْفَة" tabindex="0">غُرْفَة</span>  (ghurfa — room)</p><div class="qa-answer-wrap" id="ans-0"><div class="qa-answer-label">Answer <span class="qa-hover-hint">(hover to reveal)</span></div><div class="qa-answer-content"><div class="example-block"><div class="example-line"><span class="speakable" data-ar="مَدِينَة" tabindex="0">مَدِينَة</span>  (madīna — city)- TBD</div><div class="example-line"><span class="speakable" data-ar="رَجُل" tabindex="0">رَجُل</span>  (rajul — man) - TBD</div><div class="example-line"><span class="speakable" data-ar="سَيَّارَة" tabindex="0">سَيَّارَة</span>  (sayyāra — car) - TBD</div><div class="example-line"><span class="speakable" data-ar="وَلَد" tabindex="0">وَلَد</span>  (walad — boy) - TBD</div><div class="example-line"><span class="speakable" data-ar="غُرْفَة" tabindex="0">غُرْفَة</span>  (ghurfa — room) - TBD</div></div></div></div></div><div class="exercise-block"><h4 class="exercise-title">Exercise 2 — Add the definite article <span class="speakable" data-ar="ال" tabindex="0">ال</span></h4><p class="lesson-p">Make the following nouns definite. Remember: sun letters cause assimilation.</p><div class="qa-question-label">Question</div><div class="exercise-item"><span class="speakable" data-ar="شَجَرَة" tabindex="0">شَجَرَة</span>  (shajara — tree)  →  ___</div><div class="exercise-item"><span class="speakable" data-ar="قَمَر" tabindex="0">قَمَر</span>  (qamar — moon)  →  ___</div><div class="exercise-item"><span class="speakable" data-ar="نَهَار" tabindex="0">نَهَار</span>  (nahār — daytime)  →  ___</div><div class="exercise-item"><span class="speakable" data-ar="كَلِمَة" tabindex="0">كَلِمَة</span>  (kalima — word)  →  ___</div><div class="qa-answer-wrap" id="ans-1"><div class="qa-answer-label">Answer <span class="qa-hover-hint">(hover to reveal)</span></div><div class="qa-answer-content"><div class="exercise-item"><span class="speakable" data-ar="شَجَرَة" tabindex="0">شَجَرَة</span>  (shajara — tree)  →  ___ TBD</div><div class="exercise-item"><span class="speakable" data-ar="قَمَر" tabindex="0">قَمَر</span>  (qamar — moon)  →  ___ TBD</div><div class="exercise-item"><span class="speakable" data-ar="نَهَار" tabindex="0">نَهَار</span>  (nahār — daytime)  →  ___ TBD</div><div class="exercise-item"><span class="speakable" data-ar="كَلِمَة" tabindex="0">كَلِمَة</span>  (kalima — word)  →  ___ TBD</div></div></div></div><div class="exercise-block"><h4 class="exercise-title">Exercise 3 — Conjugate the verb</h4><p class="lesson-p">Conjugate the verb <span class="speakable" data-ar="ذَهَبَ" tabindex="0">ذَهَبَ</span> (dhahaba — to go) in the past tense for: he, she, I, we.</p><div class="qa-question-label">Question</div><div class="exercise-item">He:  ___</div><div class="exercise-item">She:  ___</div><div class="exercise-item">I:   ___</div><div class="exercise-item">We:  ___</div><div class="qa-answer-wrap" id="ans-2"><div class="qa-answer-label">Answer <span class="qa-hover-hint">(hover to reveal)</span></div><div class="qa-answer-content"><div class="exercise-item">He:  ___ TBD</div><div class="exercise-item">She:  ___ TBD</div><div class="exercise-item">I:   ___ TBD</div><div class="exercise-item">We:  ___ TBD</div></div></div></div></div>
       <div class="cards-grid h2-grid">
         
+      </div>
+      <div style="text-align:center;margin-top:2rem;">
+        <button class="back-btn" onclick="showDashboard()">&#8592; Back to Dashboard</button>
       </div>
     </div>
     <div class="view h2-view" id="h2-view-9" style="display:none">
@@ -711,6 +784,9 @@
       <div class="h1-body-content"><p class="lesson-p">Practice writing: write each letter repeatedly in all four positions (isolated, initial, medial, final).</p><p class="lesson-p">Listen actively: expose yourself to Arabic speech (news, podcasts, songs) to internalize sounds.</p><p class="lesson-p">Use diacritics at first: read fully vowelled texts until patterns become intuitive.</p><p class="lesson-p">Find a speaking partner: conversation accelerates grammar acquisition dramatically.</p><p class="lesson-p"><span class="speakable" data-ar="بِالتَّوْفِيق" tabindex="0">بِالتَّوْفِيق</span>! — Best of luck in your Arabic studies!</p></div>
       <div class="cards-grid h2-grid">
         
+      </div>
+      <div style="text-align:center;margin-top:2rem;">
+        <button class="back-btn" onclick="showDashboard()">&#8592; Back to Dashboard</button>
       </div>
     </div>
 
@@ -725,6 +801,10 @@
       <div class="content-body">
         <p class="lesson-p">Arabic nouns are either masculine (<span class="speakable" data-ar="مذكر" tabindex="0">مذكر</span>, mudhakkar) or feminine (<span class="speakable" data-ar="مؤنث" tabindex="0">مؤنث</span>, mu&#x27;annath). Most feminine nouns end in the suffix  <span class="speakable" data-ar="ـة" tabindex="0">ـة</span>  (tā&#x27; marbūṭa):</p><div class="example-block"><div class="example-line"><span class="speakable" data-ar="كِتَاب" tabindex="0">كِتَاب</span>  (kitāb)  —  book (masculine)</div><div class="example-line"><span class="speakable" data-ar="مَدْرَسَة" tabindex="0">مَدْرَسَة</span>  (madrasa)  —  school (feminine — ends in <span class="speakable" data-ar="ة" tabindex="0">ة</span>)</div><div class="example-line"><span class="speakable" data-ar="مُعَلِّم" tabindex="0">مُعَلِّم</span>  (mu&#x27;allim)  —  teacher/male (masculine)</div><div class="example-line"><span class="speakable" data-ar="مُعَلِّمَة" tabindex="0">مُعَلِّمَة</span>  (mu&#x27;allima)  —  teacher/female (feminine)</div></div>
       </div>
+      <div style="text-align:center;margin-top:2rem;display:flex;gap:0.75rem;justify-content:center;flex-wrap:wrap;">
+        <button class="back-btn" onclick="showH2(2)">&#8592; Back to 2. Nouns (الأسماء — al-Asmā&#x27;)</button>
+        <button class="back-btn" onclick="showDashboard()">&#8592; Back to Dashboard</button>
+      </div>
     </div>
     <div class="view content-view" id="content-view-2-1" style="display:none">
       <button class="back-btn" onclick="showH2(2)">&#8592; Back to 2. Nouns (الأسماء — al-Asmā&#x27;)</button>
@@ -734,6 +814,10 @@
       </div>
       <div class="content-body">
         <p class="lesson-p">Arabic has no indefinite article (no word for &#x27;a&#x27;). The definite article  <span class="speakable" data-ar="ال" tabindex="0">ال</span>  (al-) is prefixed to a noun to make it definite (&#x27;the&#x27;). When  <span class="speakable" data-ar="ال" tabindex="0">ال</span>  precedes a sun letter, the &#x27;l&#x27; assimilates to that letter:</p><div class="lesson-table-wrap"><table class="lesson-table"><thead><tr><th>Indefinite</th><th>Meaning</th><th>Definite</th><th>Meaning</th></tr></thead><tbody><tr><td><span class="speakable" data-ar="بَيْت" tabindex="0">بَيْت</span>  (bayt)</td><td>a house</td><td><span class="speakable" data-ar="البَيْت" tabindex="0">البَيْت</span>  (al-bayt)</td><td>the house</td></tr><tr><td><span class="speakable" data-ar="كِتَاب" tabindex="0">كِتَاب</span>  (kitāb)</td><td>a book</td><td><span class="speakable" data-ar="الكِتَاب" tabindex="0">الكِتَاب</span>  (al-kitāb)</td><td>the book</td></tr><tr><td><span class="speakable" data-ar="شَمْس" tabindex="0">شَمْس</span>  (shams)</td><td>a sun (sun letter)</td><td><span class="speakable" data-ar="الشَّمْس" tabindex="0">الشَّمْس</span>  (ash-shams)</td><td>the sun (assimilation)</td></tr><tr><td><span class="speakable" data-ar="نَهْر" tabindex="0">نَهْر</span>  (nahr)</td><td>a river</td><td><span class="speakable" data-ar="النَّهْر" tabindex="0">النَّهْر</span>  (an-nahr)</td><td>the river (assimilation)</td></tr></tbody></table></div>
+      </div>
+      <div style="text-align:center;margin-top:2rem;display:flex;gap:0.75rem;justify-content:center;flex-wrap:wrap;">
+        <button class="back-btn" onclick="showH2(2)">&#8592; Back to 2. Nouns (الأسماء — al-Asmā&#x27;)</button>
+        <button class="back-btn" onclick="showDashboard()">&#8592; Back to Dashboard</button>
       </div>
     </div>
     <div class="view content-view" id="content-view-2-2" style="display:none">
@@ -745,6 +829,24 @@
       <div class="content-body">
         <p class="lesson-p">Arabic has three grammatical numbers: singular, dual, and plural. The dual is formed by adding  <span class="speakable" data-ar="ـان" tabindex="0">ـان</span>  (-ān) in the nominative:</p><div class="lesson-table-wrap"><table class="lesson-table"><thead><tr><th>Singular</th><th>Dual</th><th>Plural</th><th>Meaning</th></tr></thead><tbody><tr><td><span class="speakable" data-ar="كِتَاب" tabindex="0">كِتَاب</span></td><td><span class="speakable" data-ar="كِتَابَان" tabindex="0">كِتَابَان</span></td><td><span class="speakable" data-ar="كُتُب" tabindex="0">كُتُب</span></td><td>book / two books / books</td></tr><tr><td><span class="speakable" data-ar="مُعَلِّم" tabindex="0">مُعَلِّم</span></td><td><span class="speakable" data-ar="مُعَلِّمَان" tabindex="0">مُعَلِّمَان</span></td><td><span class="speakable" data-ar="مُعَلِّمُون" tabindex="0">مُعَلِّمُون</span></td><td>teacher / two / teachers (m.)</td></tr><tr><td><span class="speakable" data-ar="مُعَلِّمَة" tabindex="0">مُعَلِّمَة</span></td><td><span class="speakable" data-ar="مُعَلِّمَتَان" tabindex="0">مُعَلِّمَتَان</span></td><td><span class="speakable" data-ar="مُعَلِّمَات" tabindex="0">مُعَلِّمَات</span></td><td>teacher / two / teachers (f.)</td></tr><tr><td><span class="speakable" data-ar="وَلَد" tabindex="0">وَلَد</span></td><td><span class="speakable" data-ar="وَلَدَان" tabindex="0">وَلَدَان</span></td><td><span class="speakable" data-ar="أَوْلَاد" tabindex="0">أَوْلَاد</span></td><td>boy / two boys / boys</td></tr></tbody></table></div>
       </div>
+      <div style="text-align:center;margin-top:2rem;display:flex;gap:0.75rem;justify-content:center;flex-wrap:wrap;">
+        <button class="back-btn" onclick="showH2(2)">&#8592; Back to 2. Nouns (الأسماء — al-Asmā&#x27;)</button>
+        <button class="back-btn" onclick="showDashboard()">&#8592; Back to Dashboard</button>
+      </div>
+    </div>
+    <div class="view content-view" id="content-view-2-3" style="display:none">
+      <button class="back-btn" onclick="showH2(2)">&#8592; Back to 2. Nouns (الأسماء — al-Asmā&#x27;)</button>
+      <div class="view-header">
+        <div class="view-eyebrow">2. Nouns (الأسماء — al-Asmā&#x27;)</div>
+        <h2 class="view-title">2.4 Case — TBD</h2>
+      </div>
+      <div class="content-body">
+        <h4 class="lesson-section-label">Fron Samad/Kashem note</h4>
+      </div>
+      <div style="text-align:center;margin-top:2rem;display:flex;gap:0.75rem;justify-content:center;flex-wrap:wrap;">
+        <button class="back-btn" onclick="showH2(2)">&#8592; Back to 2. Nouns (الأسماء — al-Asmā&#x27;)</button>
+        <button class="back-btn" onclick="showDashboard()">&#8592; Back to Dashboard</button>
+      </div>
     </div>
     <div class="view content-view" id="content-view-4-0" style="display:none">
       <button class="back-btn" onclick="showH2(4)">&#8592; Back to 4. Verbs (الأفعال — al-Af&#x27;āl)</button>
@@ -754,6 +856,10 @@
       </div>
       <div class="content-body">
         <p class="lesson-p">Most Arabic verbs are built on a three-consonant root (<span class="speakable" data-ar="جذر" tabindex="0">جذر</span>, jidhr). Adding patterns of vowels and affixes to a root produces many related words. For example, the root <span class="speakable" data-ar="ك" tabindex="0">ك</span>-<span class="speakable" data-ar="ت" tabindex="0">ت</span>-<span class="speakable" data-ar="ب" tabindex="0">ب</span> (k-t-b) relates to writing:</p><div class="example-block"><div class="example-line"><span class="speakable" data-ar="كَتَبَ" tabindex="0">كَتَبَ</span>  (kataba)  —  he wrote</div><div class="example-line"><span class="speakable" data-ar="كِتَاب" tabindex="0">كِتَاب</span>  (kitāb)  —  book</div><div class="example-line"><span class="speakable" data-ar="كَاتِب" tabindex="0">كَاتِب</span>  (kātib)  —  writer</div><div class="example-line"><span class="speakable" data-ar="مَكْتَبَة" tabindex="0">مَكْتَبَة</span>  (maktaba)  —  library / bookstore</div><div class="example-line"><span class="speakable" data-ar="مَكْتَب" tabindex="0">مَكْتَب</span>  (maktab)  —  office / desk</div></div>
+      </div>
+      <div style="text-align:center;margin-top:2rem;display:flex;gap:0.75rem;justify-content:center;flex-wrap:wrap;">
+        <button class="back-btn" onclick="showH2(4)">&#8592; Back to 4. Verbs (الأفعال — al-Af&#x27;āl)</button>
+        <button class="back-btn" onclick="showDashboard()">&#8592; Back to Dashboard</button>
       </div>
     </div>
     <div class="view content-view" id="content-view-4-1" style="display:none">
@@ -765,6 +871,10 @@
       <div class="content-body">
         <p class="lesson-p">The past tense base form (3rd person masculine singular) is the dictionary form of a verb. Suffixes are added for different persons:</p><div class="lesson-table-wrap"><table class="lesson-table"><thead><tr><th>Person</th><th>Arabic Suffix</th><th>Example (<span class="speakable" data-ar="كَتَبَ" tabindex="0">كَتَبَ</span>)</th><th>Meaning</th></tr></thead><tbody><tr><td>He</td><td>—</td><td><span class="speakable" data-ar="كَتَبَ" tabindex="0">كَتَبَ</span>  (kataba)</td><td>He wrote</td></tr><tr><td>She</td><td><span class="speakable" data-ar="ـَتْ" tabindex="0">ـَتْ</span></td><td><span class="speakable" data-ar="كَتَبَتْ" tabindex="0">كَتَبَتْ</span>  (katabat)</td><td>She wrote</td></tr><tr><td>You (m. sg.)</td><td><span class="speakable" data-ar="ـْتَ" tabindex="0">ـْتَ</span></td><td><span class="speakable" data-ar="كَتَبْتَ" tabindex="0">كَتَبْتَ</span>  (katabta)</td><td>You wrote (m.)</td></tr><tr><td>You (f. sg.)</td><td><span class="speakable" data-ar="ـْتِ" tabindex="0">ـْتِ</span></td><td><span class="speakable" data-ar="كَتَبْتِ" tabindex="0">كَتَبْتِ</span>  (katabti)</td><td>You wrote (f.)</td></tr><tr><td>I</td><td><span class="speakable" data-ar="ـْتُ" tabindex="0">ـْتُ</span></td><td><span class="speakable" data-ar="كَتَبْتُ" tabindex="0">كَتَبْتُ</span>  (katabtu)</td><td>I wrote</td></tr><tr><td>They (m.)</td><td><span class="speakable" data-ar="ـُوا" tabindex="0">ـُوا</span></td><td><span class="speakable" data-ar="كَتَبُوا" tabindex="0">كَتَبُوا</span>  (katabū)</td><td>They wrote (m.)</td></tr><tr><td>They (f.)</td><td><span class="speakable" data-ar="ـْنَ" tabindex="0">ـْنَ</span></td><td><span class="speakable" data-ar="كَتَبْنَ" tabindex="0">كَتَبْنَ</span>  (katabna)</td><td>They wrote (f.)</td></tr><tr><td>We</td><td><span class="speakable" data-ar="ـْنَا" tabindex="0">ـْنَا</span></td><td><span class="speakable" data-ar="كَتَبْنَا" tabindex="0">كَتَبْنَا</span>  (katabnā)</td><td>We wrote</td></tr></tbody></table></div>
       </div>
+      <div style="text-align:center;margin-top:2rem;display:flex;gap:0.75rem;justify-content:center;flex-wrap:wrap;">
+        <button class="back-btn" onclick="showH2(4)">&#8592; Back to 4. Verbs (الأفعال — al-Af&#x27;āl)</button>
+        <button class="back-btn" onclick="showDashboard()">&#8592; Back to Dashboard</button>
+      </div>
     </div>
     <div class="view content-view" id="content-view-4-2" style="display:none">
       <button class="back-btn" onclick="showH2(4)">&#8592; Back to 4. Verbs (الأفعال — al-Af&#x27;āl)</button>
@@ -774,6 +884,10 @@
       </div>
       <div class="content-body">
         <p class="lesson-p">The present/imperfect tense uses prefixes (and sometimes suffixes). For the root <span class="speakable" data-ar="ك" tabindex="0">ك</span>-<span class="speakable" data-ar="ت" tabindex="0">ت</span>-<span class="speakable" data-ar="ب" tabindex="0">ب</span> the present stem is  <span class="speakable" data-ar="كتُب" tabindex="0">كتُب</span>  (ktub-):</p><div class="lesson-table-wrap"><table class="lesson-table"><thead><tr><th>Person</th><th>Present Form</th><th>Transliteration</th><th>Meaning</th></tr></thead><tbody><tr><td>He</td><td><span class="speakable" data-ar="يَكْتُبُ" tabindex="0">يَكْتُبُ</span></td><td>yaktubu</td><td>He writes / is writing</td></tr><tr><td>She</td><td><span class="speakable" data-ar="تَكْتُبُ" tabindex="0">تَكْتُبُ</span></td><td>taktubu</td><td>She writes / is writing</td></tr><tr><td>You (m.)</td><td><span class="speakable" data-ar="تَكْتُبُ" tabindex="0">تَكْتُبُ</span></td><td>taktubu</td><td>You write (m.)</td></tr><tr><td>You (f.)</td><td><span class="speakable" data-ar="تَكْتُبِينَ" tabindex="0">تَكْتُبِينَ</span></td><td>taktubīna</td><td>You write (f.)</td></tr><tr><td>I</td><td><span class="speakable" data-ar="أَكْتُبُ" tabindex="0">أَكْتُبُ</span></td><td>aktubu</td><td>I write</td></tr><tr><td>They (m.)</td><td><span class="speakable" data-ar="يَكْتُبُونَ" tabindex="0">يَكْتُبُونَ</span></td><td>yaktubūna</td><td>They write (m.)</td></tr><tr><td>We</td><td><span class="speakable" data-ar="نَكْتُبُ" tabindex="0">نَكْتُبُ</span></td><td>naktubu</td><td>We write</td></tr></tbody></table></div>
+      </div>
+      <div style="text-align:center;margin-top:2rem;display:flex;gap:0.75rem;justify-content:center;flex-wrap:wrap;">
+        <button class="back-btn" onclick="showH2(4)">&#8592; Back to 4. Verbs (الأفعال — al-Af&#x27;āl)</button>
+        <button class="back-btn" onclick="showDashboard()">&#8592; Back to Dashboard</button>
       </div>
     </div>
     <div class="view content-view" id="content-view-5-0" style="display:none">
@@ -785,6 +899,10 @@
       <div class="content-body">
         <p class="lesson-p">A nominal sentence begins with a noun or pronoun and consists of a subject (<span class="speakable" data-ar="المبتدأ" tabindex="0">المبتدأ</span>, al-mubtada&#x27;) and a predicate (<span class="speakable" data-ar="الخبر" tabindex="0">الخبر</span>, al-khabar). There is no verb &#x27;to be&#x27; in the present tense:</p><div class="lesson-table-wrap"><table class="lesson-table"><thead><tr><th><span class="speakable" data-ar="البَيْتُ كَبِيرٌ" tabindex="0">البَيْتُ كَبِيرٌ</span> al-baytu kabīrun The house is big.   (Subject: <span class="speakable" data-ar="البَيْت" tabindex="0">البَيْت</span> | Predicate: <span class="speakable" data-ar="كَبِير" tabindex="0">كَبِير</span>)</th></tr></tbody></table></div><div class="lesson-table-wrap"><table class="lesson-table"><thead><tr><th><span class="speakable" data-ar="المُعَلِّمُ مَشْغُولٌ" tabindex="0">المُعَلِّمُ مَشْغُولٌ</span> al-mu&#x27;allimu mashghūlun The teacher is busy.   (Subject: <span class="speakable" data-ar="المُعَلِّم" tabindex="0">المُعَلِّم</span> | Predicate: <span class="speakable" data-ar="مَشْغُول" tabindex="0">مَشْغُول</span>)</th></tr></tbody></table></div>
       </div>
+      <div style="text-align:center;margin-top:2rem;display:flex;gap:0.75rem;justify-content:center;flex-wrap:wrap;">
+        <button class="back-btn" onclick="showH2(5)">&#8592; Back to 5. Sentence Structure (تركيب ا</button>
+        <button class="back-btn" onclick="showDashboard()">&#8592; Back to Dashboard</button>
+      </div>
     </div>
     <div class="view content-view" id="content-view-5-1" style="display:none">
       <button class="back-btn" onclick="showH2(5)">&#8592; Back to 5. Sentence Structure (تركيب ا</button>
@@ -794,6 +912,10 @@
       </div>
       <div class="content-body">
         <p class="lesson-p">A verbal sentence begins with a verb, followed by the subject and then the object. Verb-Subject-Object (VSO) is the canonical word order, though Subject-Verb-Object (SVO) is also common:</p><div class="lesson-table-wrap"><table class="lesson-table"><thead><tr><th><span class="speakable" data-ar="كَتَبَ الطَّالِبُ الدَّرْسَ" tabindex="0">كَتَبَ الطَّالِبُ الدَّرْسَ</span> kataba ṭ-ṭālibu d-darsa The student wrote the lesson.   (Verb + Subject + Object)</th></tr></tbody></table></div><div class="lesson-table-wrap"><table class="lesson-table"><thead><tr><th><span class="speakable" data-ar="يَقْرَأُ الوَلَدُ الكِتَابَ" tabindex="0">يَقْرَأُ الوَلَدُ الكِتَابَ</span> yaqra&#x27;u l-waladu l-kitāba The boy reads the book.   (Verb + Subject + Object)</th></tr></tbody></table></div>
+      </div>
+      <div style="text-align:center;margin-top:2rem;display:flex;gap:0.75rem;justify-content:center;flex-wrap:wrap;">
+        <button class="back-btn" onclick="showH2(5)">&#8592; Back to 5. Sentence Structure (تركيب ا</button>
+        <button class="back-btn" onclick="showDashboard()">&#8592; Back to Dashboard</button>
       </div>
     </div>
 
@@ -895,7 +1017,7 @@
     const G = { cardBg:'linear-gradient(135deg, #3A9BD5, #1DBFB0)', cardText:'#FFFFFF', cardTextDim:'rgba(255,255,255,0.85)', cardAccent:'rgba(255,255,255,0.7)', cardNumColor:'rgba(255,255,255,0.2)', cardBorder:'transparent' };
     const D = { cardBg:'rgba(255,255,255,0.04)', cardText:'', cardTextDim:'', cardAccent:'', cardNumColor:'rgba(255,255,255,0.06)', cardBorder:'rgba(255,255,255,0.1)' };
     const THEMES = [
-      { name:'Aqua gradient', desc:'3D gradient cards + green body', ...G, bg:'#EDF2F7', bg2:'#E2EBF0', bgCard:'#FFFFFF', glass:'rgba(0,0,0,0.03)', glassBorder:'rgba(0,0,0,0.1)', gold:'#14713B', goldLight:'#1A8F4C', teal:'#155E8A', blue:'#1A7AB8', purple:'#5B4BA0', rose:'#B03050', text:'#1A2B3C', textDim:'#4A6378', textDimmer:'#7A9AB0', navBg:'rgba(237,242,247,0.95)', tableHead:'rgba(20,113,59,0.18)', tableBorder:'rgba(20,113,59,0.35)', cardShadow:'rgba(0,0,0,0.12)' },
+      { name:'Aqua gradient', desc:'3D gradient cards + green body', ...G, bg:'#EDF2F7', bg2:'#E2EBF0', bgCard:'#FFFFFF', glass:'rgba(0,0,0,0.03)', glassBorder:'rgba(0,0,0,0.1)', gold:'#14713B', goldLight:'#1A8F4C', teal:'#155E8A', blue:'#1A7AB8', purple:'#5B4BA0', rose:'#B03050', text:'#1A2B3C', textDim:'#4A6378', textDimmer:'#7A9AB0', navBg:'rgba(237,242,247,0.95)', tableHead:'rgba(10,80,35,0.25)', tableBorder:'rgba(10,80,35,0.55)', cardShadow:'rgba(0,0,0,0.12)' },
       { name:'Ocean breeze', desc:'Blue-gray + teal', ...F, bg:'#F0F7FA', bg2:'#E4F0F5', bgCard:'#FFFFFF', glass:'rgba(0,0,0,0.03)', glassBorder:'rgba(0,0,0,0.1)', gold:'#0F6E56', goldLight:'#1D9E75', teal:'#185FA5', blue:'#378ADD', purple:'#6B5BAE', rose:'#C0435A', text:'#1A2B3C', textDim:'#4A6378', textDimmer:'#7A9AB0', navBg:'rgba(240,247,250,0.95)', tableHead:'rgba(15,110,86,0.12)', tableBorder:'rgba(15,110,86,0.2)', cardShadow:'rgba(0,0,0,0.06)' },
       { name:'Emerald garden', desc:'Warm white + green', ...F, bg:'#F5F9F2', bg2:'#EAF3DE', bgCard:'#FFFFFF', glass:'rgba(0,0,0,0.03)', glassBorder:'rgba(59,109,17,0.15)', gold:'#3B6D11', goldLight:'#639922', teal:'#0F6E56', blue:'#378ADD', purple:'#6B5BAE', rose:'#C0435A', text:'#1C2E12', textDim:'#4A6340', textDimmer:'#7A9B6E', navBg:'rgba(245,249,242,0.95)', tableHead:'rgba(59,109,17,0.1)', tableBorder:'rgba(59,109,17,0.2)', cardShadow:'rgba(0,0,0,0.05)' },
       { name:'Sky scholar', desc:'White + blue headers', ...F, bg:'#F8FAFC', bg2:'#E6F1FB', bgCard:'#FFFFFF', glass:'rgba(0,0,0,0.03)', glassBorder:'rgba(24,95,165,0.12)', gold:'#185FA5', goldLight:'#378ADD', teal:'#1D9E75', blue:'#185FA5', purple:'#6B5BAE', rose:'#C0435A', text:'#0C2340', textDim:'#3D5A7C', textDimmer:'#6B8FAF', navBg:'rgba(248,250,252,0.95)', tableHead:'rgba(24,95,165,0.1)', tableBorder:'rgba(24,95,165,0.2)', cardShadow:'rgba(0,0,0,0.05)' },
@@ -970,6 +1092,16 @@
       } catch(e) {}
       applyTheme(saved);
     })();
+
+    // Q&A REVEAL (touch support)
+    document.addEventListener('click', function(e) {
+      const wrap = e.target.closest('.qa-answer-wrap');
+      if (wrap) {
+        wrap.classList.toggle('revealed');
+      } else {
+        document.querySelectorAll('.qa-answer-wrap.revealed').forEach(el => el.classList.remove('revealed'));
+      }
+    });
 
     // FONT SIZE
     function toggleFontPanel() {

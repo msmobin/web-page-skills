@@ -217,6 +217,14 @@ def classify_content(content):
             classified.append({**item, 'type': 'exercise_heading'})
             continue
 
+        if text.strip().lower() == 'question':
+            classified.append({**item, 'type': 'question_label'})
+            continue
+
+        if text.strip().lower() == 'answer':
+            classified.append({**item, 'type': 'answer_label'})
+            continue
+
         if RE_EXAMPLE_LINE.match(text):
             classified.append({**item, 'type': 'example'})
             continue
@@ -306,69 +314,97 @@ def generate_html(content, title="Arabic Grammar Lesson"):
     if current_h1:
         hierarchy.append(current_h1)
 
+    answer_counter = [0]
+
     def render_blocks(blocks):
         """Render a list of content blocks to HTML."""
         bh = []
         in_example = False
         in_exercise = False
+        in_answer = False
+
+        def render_item(t, text, imgs):
+            nonlocal in_example, in_exercise, in_answer
+            out = []
+
+            if in_example and t != 'example':
+                out.append('</div>')
+                in_example = False
+
+            if t == 'h3':
+                out.append(f'<h4 class="lesson-h3">{render_text(text)}</h4>')
+            elif t == 'section_label':
+                out.append(f'<h4 class="lesson-section-label">{render_text(text)}</h4>')
+            elif t == 'exercise_heading':
+                if in_answer:
+                    out.append('</div></div>')
+                    in_answer = False
+                if in_exercise:
+                    out.append('</div>')
+                out.append(f'<div class="exercise-block">')
+                out.append(f'<h4 class="exercise-title">{render_text(text)}</h4>')
+                in_exercise = True
+            elif t == 'question_label':
+                if in_answer:
+                    out.append('</div></div>')
+                    in_answer = False
+                out.append(f'<div class="qa-question-label">Question</div>')
+            elif t == 'answer_label':
+                aid = f'ans-{answer_counter[0]}'
+                answer_counter[0] += 1
+                out.append(f'<div class="qa-answer-wrap" id="{aid}">')
+                out.append(f'<div class="qa-answer-label">Answer <span class="qa-hover-hint">(hover to reveal)</span></div>')
+                out.append(f'<div class="qa-answer-content">')
+                in_answer = True
+            elif t == 'exercise_item':
+                out.append(f'<div class="exercise-item">{render_text(text)}</div>')
+            elif t == 'table':
+                rows = item.get('rows', [])
+                if rows:
+                    out.append('<div class="lesson-table-wrap"><table class="lesson-table">')
+                    for ri, row in enumerate(rows):
+                        tag = 'th' if ri == 0 else 'td'
+                        if ri == 0:
+                            out.append('<thead><tr>')
+                        elif ri == 1:
+                            out.append('</thead><tbody><tr>')
+                        else:
+                            out.append('<tr>')
+                        for cell in row:
+                            rendered = render_text(cell) if cell else '&nbsp;'
+                            out.append(f'<{tag}>{rendered}</{tag}>')
+                        out.append('</tr>')
+                    out.append('</tbody></table></div>')
+            elif t == 'example':
+                if not in_example:
+                    out.append('<div class="example-block">')
+                    in_example = True
+                out.append(f'<div class="example-line">{render_text(text)}</div>')
+            elif t == 'bullet':
+                clean = re.sub(r'^[•\\-–]\\s*', '', text).strip()
+                out.append(f'<div class="lesson-bullet"><span class="bullet-dot"></span><span>{render_text(clean)}</span></div>')
+            elif t == 'p' and text:
+                if text.startswith('•') or text.startswith('-'):
+                    clean = re.sub(r'^[•\\-–]\\s*', '', text).strip()
+                    out.append(f'<div class="lesson-bullet"><span class="bullet-dot"></span><span>{render_text(clean)}</span></div>')
+                else:
+                    out.append(f'<p class="lesson-p">{render_text(text)}</p>')
+
+            for img_src in imgs:
+                out.append(f'<div class="lesson-img"><img src="{img_src}" alt="Lesson illustration" loading="lazy"/></div>')
+
+            return ''.join(out)
+
         for item in blocks:
             t = item['type']
             text = item.get('text', '')
             imgs = item.get('images', [])
-
-            if in_example and t != 'example':
-                bh.append('</div>')
-                in_example = False
-
-            if t == 'h3':
-                bh.append(f'<h4 class="lesson-h3">{render_text(text)}</h4>')
-            elif t == 'section_label':
-                bh.append(f'<h4 class="lesson-section-label">{render_text(text)}</h4>')
-            elif t == 'exercise_heading':
-                if in_exercise:
-                    bh.append('</div>')
-                bh.append(f'<div class="exercise-block">')
-                bh.append(f'<h4 class="exercise-title">{render_text(text)}</h4>')
-                in_exercise = True
-            elif t == 'exercise_item':
-                bh.append(f'<div class="exercise-item">{render_text(text)}</div>')
-            elif t == 'table':
-                rows = item.get('rows', [])
-                if rows:
-                    bh.append('<div class="lesson-table-wrap"><table class="lesson-table">')
-                    for ri, row in enumerate(rows):
-                        tag = 'th' if ri == 0 else 'td'
-                        if ri == 0:
-                            bh.append('<thead><tr>')
-                        elif ri == 1:
-                            bh.append('</thead><tbody><tr>')
-                        else:
-                            bh.append('<tr>')
-                        for cell in row:
-                            rendered = render_text(cell) if cell else '&nbsp;'
-                            bh.append(f'<{tag}>{rendered}</{tag}>')
-                        bh.append('</tr>')
-                    bh.append('</tbody></table></div>')
-            elif t == 'example':
-                if not in_example:
-                    bh.append('<div class="example-block">')
-                    in_example = True
-                bh.append(f'<div class="example-line">{render_text(text)}</div>')
-            elif t == 'bullet':
-                clean = re.sub(r'^[•\\-–]\\s*', '', text).strip()
-                bh.append(f'<div class="lesson-bullet"><span class="bullet-dot"></span><span>{render_text(clean)}</span></div>')
-            elif t == 'p' and text:
-                if text.startswith('•') or text.startswith('-'):
-                    clean = re.sub(r'^[•\\-–]\\s*', '', text).strip()
-                    bh.append(f'<div class="lesson-bullet"><span class="bullet-dot"></span><span>{render_text(clean)}</span></div>')
-                else:
-                    bh.append(f'<p class="lesson-p">{render_text(text)}</p>')
-
-            for img_src in imgs:
-                bh.append(f'<div class="lesson-img"><img src="{img_src}" alt="Lesson illustration" loading="lazy"/></div>')
+            bh.append(render_item(t, text, imgs))
 
         if in_example:
             bh.append('</div>')
+        if in_answer:
+            bh.append('</div></div>')
         if in_exercise:
             bh.append('</div>')
         return ''.join(bh)
@@ -472,6 +508,9 @@ def generate_html(content, title="Arabic Grammar Lesson"):
       <div class="cards-grid h2-grid">
         {v["cards_html"]}
       </div>
+      <div style="text-align:center;margin-top:2rem;">
+        <button class="back-btn" onclick="showDashboard()">&#8592; Back to Dashboard</button>
+      </div>
     </div>'''
 
     # Build content view divs
@@ -486,6 +525,10 @@ def generate_html(content, title="Arabic Grammar Lesson"):
       </div>
       <div class="content-body">
         {v["html"]}
+      </div>
+      <div style="text-align:center;margin-top:2rem;display:flex;gap:0.75rem;justify-content:center;flex-wrap:wrap;">
+        <button class="back-btn" onclick="showH2({v["si"]})">&#8592; Back to {html_mod.escape(v["parent_title"][:30])}</button>
+        <button class="back-btn" onclick="showDashboard()">&#8592; Back to Dashboard</button>
       </div>
     </div>'''
 
@@ -739,6 +782,43 @@ def generate_html(content, title="Arabic Grammar Lesson"):
       font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; font-weight: 600;
       color: var(--purple); margin-bottom: 0.6rem;
     }}
+    /* Q&A */
+    .qa-question-label {{
+      font-size: 0.85rem; font-weight: 600; color: var(--gold);
+      text-transform: uppercase; letter-spacing: 0.08em;
+      margin: 1rem 0 0.5rem; padding: 0.3rem 0.6rem;
+      background: var(--table-head); border-radius: 6px; display: inline-block;
+    }}
+    .qa-answer-wrap {{
+      margin: 1rem 0 1.25rem; position: relative;
+    }}
+    .qa-answer-label {{
+      font-size: 0.85rem; font-weight: 600; color: var(--purple);
+      text-transform: uppercase; letter-spacing: 0.08em;
+      margin-bottom: 0.4rem; padding: 0.3rem 0.6rem;
+      background: rgba(107,91,174,0.1); border-radius: 6px; display: inline-block;
+      cursor: pointer;
+    }}
+    .qa-hover-hint {{
+      font-weight: 400; font-size: 0.7rem; text-transform: none; letter-spacing: 0;
+      color: var(--text-dimmer); font-style: italic;
+    }}
+    .qa-answer-content {{
+      background: var(--bg-card); border: 2px dashed var(--purple);
+      border-radius: 10px; padding: 1rem 1.25rem; position: relative;
+      filter: blur(5px); opacity: 0.4; transition: filter 0.3s, opacity 0.3s;
+      user-select: none; -webkit-user-select: none;
+    }}
+    .qa-answer-wrap:hover .qa-answer-content,
+    .qa-answer-wrap.revealed .qa-answer-content {{
+      filter: blur(0); opacity: 1; user-select: auto; -webkit-user-select: auto;
+    }}
+    .qa-answer-wrap:hover .qa-hover-hint {{ display: none; }}
+    .qa-answer-wrap:hover .qa-answer-label::after {{
+      content: ' (visible)'; font-weight: 400; font-size: 0.7rem;
+      text-transform: none; letter-spacing: 0; color: var(--teal); font-style: italic;
+    }}
+
     .exercise-item {{
       font-size: calc(0.9rem * var(--en-scale)); color: var(--text-dim); line-height: 1.7;
       padding: 0.25rem 0 0.25rem 0.85rem; border-left: 2px solid rgba(167,139,250,0.2);
@@ -1042,7 +1122,7 @@ def generate_html(content, title="Arabic Grammar Lesson"):
     const G = {{ cardBg:'linear-gradient(135deg, #3A9BD5, #1DBFB0)', cardText:'#FFFFFF', cardTextDim:'rgba(255,255,255,0.85)', cardAccent:'rgba(255,255,255,0.7)', cardNumColor:'rgba(255,255,255,0.2)', cardBorder:'transparent' }};
     const D = {{ cardBg:'rgba(255,255,255,0.04)', cardText:'', cardTextDim:'', cardAccent:'', cardNumColor:'rgba(255,255,255,0.06)', cardBorder:'rgba(255,255,255,0.1)' }};
     const THEMES = [
-      {{ name:'Aqua gradient', desc:'3D gradient cards + green body', ...G, bg:'#EDF2F7', bg2:'#E2EBF0', bgCard:'#FFFFFF', glass:'rgba(0,0,0,0.03)', glassBorder:'rgba(0,0,0,0.1)', gold:'#14713B', goldLight:'#1A8F4C', teal:'#155E8A', blue:'#1A7AB8', purple:'#5B4BA0', rose:'#B03050', text:'#1A2B3C', textDim:'#4A6378', textDimmer:'#7A9AB0', navBg:'rgba(237,242,247,0.95)', tableHead:'rgba(20,113,59,0.18)', tableBorder:'rgba(20,113,59,0.35)', cardShadow:'rgba(0,0,0,0.12)' }},
+      {{ name:'Aqua gradient', desc:'3D gradient cards + green body', ...G, bg:'#EDF2F7', bg2:'#E2EBF0', bgCard:'#FFFFFF', glass:'rgba(0,0,0,0.03)', glassBorder:'rgba(0,0,0,0.1)', gold:'#14713B', goldLight:'#1A8F4C', teal:'#155E8A', blue:'#1A7AB8', purple:'#5B4BA0', rose:'#B03050', text:'#1A2B3C', textDim:'#4A6378', textDimmer:'#7A9AB0', navBg:'rgba(237,242,247,0.95)', tableHead:'rgba(10,80,35,0.25)', tableBorder:'rgba(10,80,35,0.55)', cardShadow:'rgba(0,0,0,0.12)' }},
       {{ name:'Ocean breeze', desc:'Blue-gray + teal', ...F, bg:'#F0F7FA', bg2:'#E4F0F5', bgCard:'#FFFFFF', glass:'rgba(0,0,0,0.03)', glassBorder:'rgba(0,0,0,0.1)', gold:'#0F6E56', goldLight:'#1D9E75', teal:'#185FA5', blue:'#378ADD', purple:'#6B5BAE', rose:'#C0435A', text:'#1A2B3C', textDim:'#4A6378', textDimmer:'#7A9AB0', navBg:'rgba(240,247,250,0.95)', tableHead:'rgba(15,110,86,0.12)', tableBorder:'rgba(15,110,86,0.2)', cardShadow:'rgba(0,0,0,0.06)' }},
       {{ name:'Emerald garden', desc:'Warm white + green', ...F, bg:'#F5F9F2', bg2:'#EAF3DE', bgCard:'#FFFFFF', glass:'rgba(0,0,0,0.03)', glassBorder:'rgba(59,109,17,0.15)', gold:'#3B6D11', goldLight:'#639922', teal:'#0F6E56', blue:'#378ADD', purple:'#6B5BAE', rose:'#C0435A', text:'#1C2E12', textDim:'#4A6340', textDimmer:'#7A9B6E', navBg:'rgba(245,249,242,0.95)', tableHead:'rgba(59,109,17,0.1)', tableBorder:'rgba(59,109,17,0.2)', cardShadow:'rgba(0,0,0,0.05)' }},
       {{ name:'Sky scholar', desc:'White + blue headers', ...F, bg:'#F8FAFC', bg2:'#E6F1FB', bgCard:'#FFFFFF', glass:'rgba(0,0,0,0.03)', glassBorder:'rgba(24,95,165,0.12)', gold:'#185FA5', goldLight:'#378ADD', teal:'#1D9E75', blue:'#185FA5', purple:'#6B5BAE', rose:'#C0435A', text:'#0C2340', textDim:'#3D5A7C', textDimmer:'#6B8FAF', navBg:'rgba(248,250,252,0.95)', tableHead:'rgba(24,95,165,0.1)', tableBorder:'rgba(24,95,165,0.2)', cardShadow:'rgba(0,0,0,0.05)' }},
@@ -1117,6 +1197,16 @@ def generate_html(content, title="Arabic Grammar Lesson"):
       }} catch(e) {{}}
       applyTheme(saved);
     }})();
+
+    // Q&A REVEAL (touch support)
+    document.addEventListener('click', function(e) {{
+      const wrap = e.target.closest('.qa-answer-wrap');
+      if (wrap) {{
+        wrap.classList.toggle('revealed');
+      }} else {{
+        document.querySelectorAll('.qa-answer-wrap.revealed').forEach(el => el.classList.remove('revealed'));
+      }}
+    }});
 
     // FONT SIZE
     function toggleFontPanel() {{
